@@ -69,7 +69,7 @@
           </h1>
 
           <div class="hero-cta-group">
-            <a href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/better-music-windows-1.0.0.exe" class="btn btn-filled btn-lg" data-hero-dl="windows">
+            <a href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/better-music-windows-setup-1.0.0.exe" class="btn btn-filled btn-lg" data-hero-dl="windows">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
               <span data-i18n="btn_dl_win_short">Windows</span>
             </a>
@@ -218,11 +218,25 @@
           </div>
         </div>
 
-        <div class="downloads-grid downloads-grid--single active" data-os-pane="windows">
-          <a class="download-card recommended" href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/better-music-windows-1.0.0.exe">
+        <div class="downloads-grid active" data-os-pane="windows">
+          <a class="download-card recommended" data-win-kind="installer" href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/better-music-windows-setup-1.0.0.exe">
             <div class="dc-top">
               <span class="dc-ext">.EXE</span>
               <span class="dc-badge" data-i18n="badge_recommended">Рекомендуется</span>
+            </div>
+            <h3 data-i18n="win_inst_title">Установщик (.exe)</h3>
+            <p data-i18n="win_inst_desc">Устанавливает Better Music в систему с ярлыком в меню «Пуск».</p>
+            <div class="dc-footer">
+              <span class="dc-size">2.61 MB</span>
+              <button type="button" class="dc-sha-btn" data-sha256="6967e49e56540fbc45294a1dfd452eb4bcb716be46d91c4964e755e60b2f2ad8" title="Copy SHA256">SHA256</button>
+              <span class="dc-action" data-i18n="dl_action">Скачать ↓</span>
+            </div>
+          </a>
+
+          <a class="download-card" data-win-kind="portable" href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/better-music-windows-1.0.0.exe">
+            <div class="dc-top">
+              <span class="dc-ext">.EXE</span>
+              <span class="dc-tag">Portable</span>
             </div>
             <h3 data-i18n="win_port_title">Portable (.exe)</h3>
             <p data-i18n="win_port_desc">Один исполняемый файл без установки — запускается из любой папки.</p>

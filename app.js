@@ -176,11 +176,13 @@
         const badge = document.querySelector('.brand-version');
         if (badge && rel.tag_name) badge.textContent = rel.tag_name;
         const assets = Array.isArray(rel.assets) ? rel.assets : [];
-        const exe = assets.find((a) => /\.exe$/i.test(a.name));
+        const winSetup = assets.find((a) => /setup.*\.exe$|\.exe$/i.test(a.name) && /setup/i.test(a.name));
+        const winPortable = assets.find((a) => /\.exe$/i.test(a.name) && !/setup/i.test(a.name));
         const appImage = assets.find((a) => /\.AppImage$/i.test(a.name));
         const deb = assets.find((a) => /\.deb$/i.test(a.name));
         const rpm = assets.find((a) => /\.rpm$/i.test(a.name));
-        applyAsset('[data-hero-dl="windows"], .download-card[href$=".exe"]', exe);
+        applyAsset('[data-hero-dl="windows"], .download-card[data-win-kind="installer"]', winSetup || winPortable);
+        applyAsset('.download-card[data-win-kind="portable"]', winPortable);
         applyAsset('[data-hero-dl="linux"], .download-card[href$=".AppImage"]', appImage);
         applyAsset('.download-card[href$=".deb"]', deb);
         applyAsset('.download-card[href$=".rpm"]', rpm);
