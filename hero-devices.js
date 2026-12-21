@@ -5,7 +5,7 @@
 
   const canvas = morph.querySelector('.mix-canvas');
   const MODES = ['phone', 'desktop', 'laptop'];
-  const HOLD_MS = 2600;
+  const HOLD_MS = 4500;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- shader: same liquid-wave as the "Your mix" card in the apps ----
