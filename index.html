@@ -24,12 +24,24 @@
       </a>
 
       <div class="top-actions">
-        <div class="accent-picker" role="group" aria-label="Accent color">
-          <button type="button" class="accent-dot active" data-accent-pick="lavender" title="Lavender" aria-label="Lavender" style="--swatch:#EADDFF"></button>
-          <button type="button" class="accent-dot" data-accent-pick="emerald" title="Emerald" aria-label="Emerald" style="--swatch:#86efac"></button>
-          <button type="button" class="accent-dot" data-accent-pick="ocean" title="Ocean" aria-label="Ocean" style="--swatch:#93c5fd"></button>
-          <button type="button" class="accent-dot" data-accent-pick="sunset" title="Sunset" aria-label="Sunset" style="--swatch:#fdba74"></button>
-          <button type="button" class="accent-dot" data-accent-pick="rose" title="Rose" aria-label="Rose" style="--swatch:#fda4af"></button>
+        <div class="accent-menu" id="accentMenu">
+          <button type="button" class="icon-btn accent-trigger" id="accentTrigger" title="Accent color" aria-label="Accent color" aria-haspopup="true" aria-expanded="false">
+            <span class="accent-trigger-dot" id="accentTriggerDot"></span>
+          </button>
+          <div class="accent-popover" id="accentPopover" role="dialog" aria-label="Accent color">
+            <div class="accent-swatches">
+              <button type="button" class="accent-dot active" data-accent-pick="lavender" title="Lavender" aria-label="Lavender" style="--swatch:#EADDFF"></button>
+              <button type="button" class="accent-dot" data-accent-pick="emerald" title="Emerald" aria-label="Emerald" style="--swatch:#86efac"></button>
+              <button type="button" class="accent-dot" data-accent-pick="ocean" title="Ocean" aria-label="Ocean" style="--swatch:#93c5fd"></button>
+              <button type="button" class="accent-dot" data-accent-pick="sunset" title="Sunset" aria-label="Sunset" style="--swatch:#fdba74"></button>
+              <button type="button" class="accent-dot" data-accent-pick="rose" title="Rose" aria-label="Rose" style="--swatch:#fda4af"></button>
+            </div>
+            <label class="accent-custom" title="Custom color">
+              <input type="color" id="accentCustomInput" value="#EADDFF" aria-label="Custom color">
+              <span class="accent-custom-ring">+</span>
+              <span class="accent-custom-hex" id="accentHexLabel">#EADDFF</span>
+            </label>
+          </div>
         </div>
 
         <div class="lang-select-wrap">

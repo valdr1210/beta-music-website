@@ -1117,37 +1117,130 @@ main {
   }
 }
 
-/* Interactive accent color picker in top app bar */
-.accent-picker {
+/* Interactive accent color button & popover (M3 Expressive) */
+.accent-menu {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 8px;
-  border-radius: 9999px;
+}
+
+.accent-trigger {
+  position: relative;
+}
+
+.accent-trigger-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 2px var(--md-sys-color-surface), 0 0 0 3.5px var(--md-sys-color-outline-variant);
+  transition: transform 180ms var(--md-sys-motion-standard),
+              background-color 180ms var(--md-sys-motion-standard);
+}
+
+.accent-trigger:hover .accent-trigger-dot {
+  transform: scale(1.12);
+}
+
+.accent-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  min-width: 176px;
+  border-radius: 18px;
   background-color: var(--md-sys-color-surface-container);
   border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: var(--md-sys-elevation-2);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity 180ms var(--md-sys-motion-standard),
+              transform 220ms var(--md-sys-motion-standard);
+}
+
+.accent-menu.open .accent-popover {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.accent-swatches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .accent-dot {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 2px solid transparent;
   background-color: var(--swatch);
   cursor: pointer;
   padding: 0;
   transition: transform 140ms var(--md-sys-motion-standard),
-              border-color 140ms var(--md-sys-motion-standard),
-              box-shadow 140ms var(--md-sys-motion-standard);
+              border-color 140ms var(--md-sys-motion-standard);
 }
 
 .accent-dot:hover {
-  transform: scale(1.14);
+  transform: scale(1.15);
 }
 
 .accent-dot.active {
   border-color: var(--md-sys-color-on-surface);
-  transform: scale(1.1);
+  transform: scale(1.08);
+}
+
+.accent-custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background-color: var(--md-sys-color-surface-container-low);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.accent-custom:hover {
+  border-color: var(--md-sys-color-primary);
+  background-color: var(--md-sys-color-secondary-container);
+}
+
+.accent-custom input[type="color"] {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.accent-custom-ring {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.accent-custom-hex {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
 }
 
 /* SHA256 copy button inside download card footer */
