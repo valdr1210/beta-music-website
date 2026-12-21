@@ -24,6 +24,14 @@
       </a>
 
       <div class="top-actions">
+        <div class="accent-picker" role="group" aria-label="Accent color">
+          <button type="button" class="accent-dot active" data-accent-pick="lavender" title="Lavender" aria-label="Lavender" style="--swatch:#EADDFF"></button>
+          <button type="button" class="accent-dot" data-accent-pick="emerald" title="Emerald" aria-label="Emerald" style="--swatch:#86efac"></button>
+          <button type="button" class="accent-dot" data-accent-pick="ocean" title="Ocean" aria-label="Ocean" style="--swatch:#93c5fd"></button>
+          <button type="button" class="accent-dot" data-accent-pick="sunset" title="Sunset" aria-label="Sunset" style="--swatch:#fdba74"></button>
+          <button type="button" class="accent-dot" data-accent-pick="rose" title="Rose" aria-label="Rose" style="--swatch:#fda4af"></button>
+        </div>
+
         <div class="lang-select-wrap">
           <select id="langSelect" class="lang-select" aria-label="Language">
             <option value="en">EN</option>
@@ -75,17 +83,16 @@
           <div class="hero-cta-group">
             <a href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/better-music-windows-1.0.0.exe" class="btn btn-filled btn-lg" data-hero-dl="windows">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
-              <span data-i18n="btn_dl_win">Скачать для Windows</span>
+              <span data-i18n="btn_dl_win_short">Windows</span>
             </a>
             <a href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/Better.Music_1.0.0_amd64.AppImage" class="btn btn-tonal btn-lg" data-hero-dl="linux">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
-              <span data-i18n="btn_dl_linux">Скачать для Linux</span>
+              <span data-i18n="btn_dl_linux_short">Linux</span>
             </a>
             <a href="https://github.com/valdr1210/better-music-android/releases/download/v1.0.0/better-music-android-1.0.0.apk" class="btn btn-tonal btn-lg" data-hero-dl="android">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
-              <span data-i18n="btn_dl_android">Скачать для Android</span>
+              <span data-i18n="btn_dl_android_short">Android</span>
             </a>
-            <a href="#features" class="btn btn-text btn-lg" data-i18n="btn_features">Возможности</a>
           </div>
         </div>
 
@@ -258,6 +265,7 @@
             <p data-i18n="win_port_desc">Один исполняемый файл без установки — запускается из любой папки.</p>
             <div class="dc-footer">
               <span class="dc-size">~12.3 MB</span>
+              <button type="button" class="dc-sha-btn" data-sha256="5c18f3a66eb4459f32c49e604bdfcaa30cd9161fa606cba26cfb2381d805241d" title="Copy SHA256">SHA256</button>
               <span class="dc-action" data-i18n="dl_action">Скачать ↓</span>
             </div>
           </a>
@@ -273,6 +281,7 @@
             <p data-i18n="lin_appimage_desc">Запускается на любом дистрибутиве Linux без установки.</p>
             <div class="dc-footer">
               <span class="dc-size">~79.5 MB</span>
+              <button type="button" class="dc-sha-btn" data-sha256="bb20cc039cb211e96ec9fb6aefc5f379f8e5afe0a0c6134d5451ae243846d4bb" title="Copy SHA256">SHA256</button>
               <span class="dc-action" data-i18n="dl_action">Скачать ↓</span>
             </div>
           </a>
@@ -286,6 +295,7 @@
             <p data-i18n="lin_deb_desc">Для Ubuntu, Debian, Linux Mint и производных дистрибутивов.</p>
             <div class="dc-footer">
               <span class="dc-size">~4.9 MB</span>
+              <button type="button" class="dc-sha-btn" data-sha256="1480bca8a15ec5a852d2e79f2a74d6bdbf2807d04bff225df63766796bc51380" title="Copy SHA256">SHA256</button>
               <span class="dc-action" data-i18n="dl_action">Скачать ↓</span>
             </div>
           </a>
@@ -299,6 +309,7 @@
             <p data-i18n="lin_rpm_desc">Для Fedora, openSUSE, Red Hat и других RPM-дистрибутивов.</p>
             <div class="dc-footer">
               <span class="dc-size">~4.9 MB</span>
+              <button type="button" class="dc-sha-btn" data-sha256="2e6d5a2fcdd84b46dd44472c27ac7be47fa8386c40054ba73dca6656d8f7a7c7" title="Copy SHA256">SHA256</button>
               <span class="dc-action" data-i18n="dl_action">Скачать ↓</span>
             </div>
           </a>
@@ -314,6 +325,7 @@
             <p data-i18n="and_apk_desc">Для Android 8.0 и новее. Перед установкой разрешите установку из неизвестных источников.</p>
             <div class="dc-footer">
               <span class="dc-size">~2.6 MB</span>
+              <button type="button" class="dc-sha-btn" data-sha256="c728e11a4926d3d93d55b96da5e30fdcda10d476a651a167f99acdcefb2e8faa" title="Copy SHA256">SHA256</button>
               <span class="dc-action" data-i18n="dl_action">Скачать ↓</span>
             </div>
           </a>

@@ -25,6 +25,61 @@
     });
   }
 
+  // 1b. Interactive Accent Color Picker (launcher-style)
+  const ACCENT_HEX = {
+    lavender: '#EADDFF',
+    emerald: '#86efac',
+    ocean: '#93c5fd',
+    sunset: '#fdba74',
+    rose: '#fda4af',
+  };
+
+  function applyAccent(name) {
+    const key = ACCENT_HEX[name] ? name : 'lavender';
+    html.setAttribute('data-accent', key);
+    store.set('better_music_accent', key);
+    document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
+      const on = btn.dataset.accentPick === key;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    window.dispatchEvent(new CustomEvent('bm:accentchange', { detail: { name: key, hex: ACCENT_HEX[key] } }));
+  }
+
+  const savedAccent = store.get('better_music_accent') || 'lavender';
+  applyAccent(savedAccent);
+  document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
+    btn.addEventListener('click', () => applyAccent(btn.dataset.accentPick));
+  });
+
+  // 1c. SHA256 copy buttons inside download cards
+  document.querySelectorAll('[data-sha256]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const hash = btn.getAttribute('data-sha256') || '';
+      if (!hash) return;
+      const done = () => {
+        btn.textContent = 'SHA256 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'SHA256';
+          btn.classList.remove('copied');
+        }, 1600);
+      };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(hash).then(done).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = hash;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (_) {}
+        ta.remove();
+      }
+    });
+  });
+
   // 2. OS segmented control in the downloads section
   function setActiveOS(os) {
     document.querySelectorAll('.seg-btn').forEach((btn) => {

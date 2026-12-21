@@ -78,15 +78,31 @@
     }
   }
 
-  const accent = [0xEA / 255, 0xDD / 255, 0xFF / 255];
-  const [hue, sat0] = rgbToHsv(accent[0], accent[1], accent[2]);
-  const sat = Math.max(sat0, 0.56);
-  const PALETTE = [
-    hsvToRgb(hue, Math.min(1, sat * 0.9), 0.14),
-    hsvToRgb(hue, Math.min(1, sat * 1.05), 0.54),
-    hsvToRgb((hue + 0.04) % 1, Math.min(1, sat * 0.92), 0.72),
-    accent,
-  ];
+  function computePalette(hex) {
+    const clean = (hex || '#EADDFF').replace('#', '');
+    const r = parseInt(clean.slice(0, 2), 16) / 255;
+    const g = parseInt(clean.slice(2, 4), 16) / 255;
+    const b = parseInt(clean.slice(4, 6), 16) / 255;
+    const [hue, sat0] = rgbToHsv(r, g, b);
+    const sat = Math.max(sat0, 0.56);
+    return [
+      hsvToRgb(hue, Math.min(1, sat * 0.9), 0.14),
+      hsvToRgb(hue, Math.min(1, sat * 1.05), 0.54),
+      hsvToRgb((hue + 0.04) % 1, Math.min(1, sat * 0.92), 0.72),
+      [r, g, b],
+    ];
+  }
+
+  let PALETTE = computePalette('#EADDFF');
+  const ACCENT_HEX = {
+    lavender: '#EADDFF',
+    emerald: '#86efac',
+    ocean: '#93c5fd',
+    sunset: '#fdba74',
+    rose: '#fda4af',
+  };
+  const initAccent = document.documentElement.getAttribute('data-accent') || 'lavender';
+  PALETTE = computePalette(ACCENT_HEX[initAccent] || '#EADDFF');
 
   function makeRenderer(canvas) {
     const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
@@ -124,12 +140,17 @@
       c3: gl.getUniformLocation(program, 'u_c3'),
       c4: gl.getUniformLocation(program, 'u_c4'),
     };
-    gl.uniform3fv(u.c1, PALETTE[0]);
-    gl.uniform3fv(u.c2, PALETTE[1]);
-    gl.uniform3fv(u.c3, PALETTE[2]);
-    gl.uniform3fv(u.c4, PALETTE[3]);
+    const applyPalette = () => {
+      gl.useProgram(program);
+      gl.uniform3fv(u.c1, PALETTE[0]);
+      gl.uniform3fv(u.c2, PALETTE[1]);
+      gl.uniform3fv(u.c3, PALETTE[2]);
+      gl.uniform3fv(u.c4, PALETTE[3]);
+    };
+    applyPalette();
 
     return {
+      setPalette: applyPalette,
       draw(timeSec) {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
@@ -149,6 +170,15 @@
   devices.forEach((device) => {
     const canvas = device.querySelector('.mix-canvas');
     device._renderer = canvas ? makeRenderer(canvas) : null;
+  });
+
+  window.addEventListener('bm:accentchange', (e) => {
+    const hex = e.detail?.hex || ACCENT_HEX[e.detail?.name] || '#EADDFF';
+    PALETTE = computePalette(hex);
+    devices.forEach((d) => {
+      d.style.setProperty('--app-accent', hex);
+      d._renderer?.setPalette();
+    });
   });
 
   // ---- rotation: random order, never the same device twice in a row ----

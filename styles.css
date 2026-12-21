@@ -1090,28 +1090,94 @@ main {
 }
 
 .hero-cta-group {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  width: 100%;
-  max-width: 480px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  max-width: none;
   margin-bottom: 0;
 }
 
 .hero-cta-group .btn {
-  width: 100%;
+  width: auto;
+  padding: 12px 18px;
+  font-size: 14px;
   justify-content: center;
 }
 
-.hero-cta-group .btn-text {
-  border-color: var(--md-sys-color-outline-variant);
+@media (max-width: 720px) {
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .hero-cta-group .btn {
+    width: 100%;
+  }
 }
 
-@media (max-width: 520px) {
-  .hero-cta-group {
-    grid-template-columns: 1fr;
-    max-width: none;
-  }
+/* Interactive accent color picker in top app bar */
+.accent-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.accent-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background-color: var(--swatch);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 140ms var(--md-sys-motion-standard),
+              border-color 140ms var(--md-sys-motion-standard),
+              box-shadow 140ms var(--md-sys-motion-standard);
+}
+
+.accent-dot:hover {
+  transform: scale(1.14);
+}
+
+.accent-dot.active {
+  border-color: var(--md-sys-color-on-surface);
+  transform: scale(1.1);
+}
+
+/* SHA256 copy button inside download card footer */
+.dc-footer {
+  gap: 8px;
+}
+.dc-sha-btn {
+  margin-left: auto;
+  appearance: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.dc-sha-btn:hover {
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+  background-color: var(--md-sys-color-secondary-container);
+}
+.dc-sha-btn.copied {
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  background-color: var(--md-sys-color-primary);
 }
 
 .footer-brand {
