@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Better Music (Better YouTube Music Client) — быстрый и лёгкий десктоп-клиент YouTube Music на Rust и Tauri v2 в стиле Google Material Design 3.">
+  <meta name="description" content="Better Music — лёгкий клиент YouTube Music для Windows, Linux и Android в стиле Material Design 3.">
   <title>Better Music — Better YouTube Music Client</title>
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +26,14 @@
       <div class="top-actions">
         <div class="lang-select-wrap">
           <select id="langSelect" class="lang-select" aria-label="Language">
-            <option value="ru">RU</option>
             <option value="en">EN</option>
+            <option value="ru">RU</option>
+            <option value="zh">ZH</option>
+            <option value="de">DE</option>
+            <option value="fr">FR</option>
+            <option value="es">ES</option>
+            <option value="pt">PT</option>
+            <option value="ja">JA</option>
           </select>
           <svg class="lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
         </div>
@@ -63,17 +69,90 @@
           </h1>
 
           <p class="hero-desc" data-i18n="hero_desc">
-            Быстрый десктоп-клиент весом ~9 МБ. Встроенный блокировщик рекламы, SponsorBlock, синхронизированный текст, визуализатор спектра и темы оформления.
+            Клиент YouTube Music для Windows, Linux и Android. Без рекламы, с пропуском спонсорских вставок и текстом песен, который идёт в такт. А ещё есть «Ваш микс»: он подмешивает треки, которые вы давно не слушали.
           </p>
 
           <div class="hero-cta-group">
-            <a href="#downloads" id="primaryDownloadBtn" class="btn btn-filled btn-lg">
+            <a href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/better-music-windows-1.0.0.exe" class="btn btn-filled btn-lg" data-hero-dl="windows">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
-              <span id="primaryDownloadText" data-i18n="btn_dl_win">Скачать для Windows (.exe)</span>
+              <span data-i18n="btn_dl_win">Скачать для Windows</span>
             </a>
-            <a href="#features" class="btn btn-outlined btn-lg" data-i18n="btn_features">
-              Возможности
+            <a href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/Better.Music_1.0.0_amd64.AppImage" class="btn btn-tonal btn-lg" data-hero-dl="linux">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
+              <span data-i18n="btn_dl_linux">Скачать для Linux</span>
             </a>
+            <a href="https://github.com/valdr1210/better-music-android/releases/download/v1.0.0/better-music-android-1.0.0.apk" class="btn btn-tonal btn-lg" data-hero-dl="android">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
+              <span data-i18n="btn_dl_android">Скачать для Android</span>
+            </a>
+            <a href="#features" class="btn btn-text btn-lg" data-i18n="btn_features">Возможности</a>
+          </div>
+        </div>
+
+        <div class="hero-stage-wrap">
+          <div class="device-stage" id="deviceStage" aria-hidden="true">
+
+            <div class="device device-phone" data-device="phone">
+              <div class="dv-phone-body">
+                <div class="dv-phone-screen">
+                  <div class="mix-slot"><canvas class="mix-canvas"></canvas><span class="mix-title" data-i18n="mix_title">Ваш микс</span><span class="mix-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+                  <div class="ph-row"><div class="cv"></div><div class="ln"></div></div>
+                  <div class="ph-row"><div class="cv"></div><div class="ln"></div></div>
+                  <div class="ph-mini"><div class="ln"></div><span class="pp"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="device device-desktop" data-device="desktop">
+              <div class="dv-col">
+                <div class="dv-monitor">
+                  <div class="app-win">
+                    <div class="aw-body">
+                      <div class="aw-side">
+                        <div class="aw-nav on"></div><div class="aw-nav"></div><div class="aw-nav"></div>
+                      </div>
+                      <div class="aw-main">
+                        <div class="mix-slot"><canvas class="mix-canvas"></canvas><span class="mix-title" data-i18n="mix_title">Ваш микс</span><span class="mix-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+                        <div class="aw-shelf">
+                          <div class="aw-card"><div class="cv"></div></div>
+                          <div class="aw-card"><div class="cv"></div></div>
+                          <div class="aw-card"><div class="cv"></div></div>
+                          <div class="aw-card"><div class="cv"></div></div>
+                          <div class="aw-card"><div class="cv"></div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="dv-neck"></div>
+                <div class="dv-foot"></div>
+              </div>
+            </div>
+
+            <div class="device device-laptop" data-device="laptop">
+              <div class="dv-col">
+                <div class="dv-laptop-lid">
+                  <div class="app-win">
+                    <div class="aw-body">
+                      <div class="aw-side">
+                        <div class="aw-nav on"></div><div class="aw-nav"></div><div class="aw-nav"></div>
+                      </div>
+                      <div class="aw-main">
+                        <div class="mix-slot"><canvas class="mix-canvas"></canvas><span class="mix-title" data-i18n="mix_title">Ваш микс</span><span class="mix-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+                        <div class="aw-shelf">
+                          <div class="aw-card"><div class="cv"></div></div>
+                          <div class="aw-card"><div class="cv"></div></div>
+                          <div class="aw-card"><div class="cv"></div></div>
+                          <div class="aw-card"><div class="cv"></div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="dv-laptop-base"></div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
@@ -162,12 +241,15 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C9.5 2 8 3.9 8 6.3c0 1.1-.4 2.1-1.3 3.4-1.1 1.6-2.2 3.5-2.2 5.3 0 1 .7 1.6 1.4 1.3.4-.2.8-.7 1.2-1.6.1 1.3.7 2.5 1.4 3.4-.9.4-1.5 1-1.5 1.7 0 .9 1 1.5 2.4 1.5 1 0 1.7-.3 2.1-.8h1c.4.5 1.1.8 2.1.8 1.4 0 2.4-.6 2.4-1.5 0-.7-.6-1.3-1.5-1.7.7-.9 1.2-2.1 1.4-3.4.4.7.8 1.2 1.2 1.4.7.3 1.4-.3 1.4-1.3 0-1.8-1.1-3.7-2.2-5.3C16.4 8.4 16 7.4 16 6.3 16 3.9 14.5 2 12 2zm-1.6 4.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.2 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm-3.4 2.5L12 10.2l1.8-1.5c-.5-.3-1.1-.4-1.8-.4s-1.3.1-1.8.4zm1.8 2.6c-1.8 0-3.1 1.8-3.1 4.2 0 1.9 1.1 3.3 3.1 3.3s3.1-1.4 3.1-3.3c0-2.4-1.3-4.2-3.1-4.2z"/></svg>
               <span>Linux (x64)</span>
             </button>
+            <button class="seg-btn" data-os="android" role="tab" aria-selected="false" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+              <span>Android</span>
+            </button>
           </div>
         </div>
 
-        <!-- Windows Packages (Placeholders) -->
-        <div class="downloads-grid active" data-os-pane="windows">
-          <a class="download-card recommended" href="#downloads" data-placeholder="true">
+        <div class="downloads-grid downloads-grid--single active" data-os-pane="windows">
+          <a class="download-card recommended" href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/better-music-windows-1.0.0.exe">
             <div class="dc-top">
               <span class="dc-ext">.EXE</span>
               <span class="dc-badge" data-i18n="badge_recommended">Рекомендуется</span>
@@ -175,41 +257,14 @@
             <h3 data-i18n="win_port_title">Portable (.exe)</h3>
             <p data-i18n="win_port_desc">Один исполняемый файл без установки — запускается из любой папки.</p>
             <div class="dc-footer">
-              <span class="dc-size">~9.2 MB</span>
-              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
-            </div>
-          </a>
-
-          <a class="download-card" href="#downloads" data-placeholder="true">
-            <div class="dc-top">
-              <span class="dc-ext">.EXE</span>
-              <span class="dc-tag">Setup</span>
-            </div>
-            <h3 data-i18n="win_setup_title">Установщик (Setup)</h3>
-            <p data-i18n="win_setup_desc">Классический установщик с ярлыком на рабочем столе и в меню «Пуск».</p>
-            <div class="dc-footer">
-              <span class="dc-size">~7.5 MB</span>
-              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
-            </div>
-          </a>
-
-          <a class="download-card" href="#downloads" data-placeholder="true">
-            <div class="dc-top">
-              <span class="dc-ext">.MSI</span>
-              <span class="dc-tag">Installer</span>
-            </div>
-            <h3 data-i18n="win_msi_title">Windows Installer</h3>
-            <p data-i18n="win_msi_desc">Стандартный MSI-пакет для установки в систему Windows.</p>
-            <div class="dc-footer">
-              <span class="dc-size">~8.0 MB</span>
-              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
+              <span class="dc-size">~12.3 MB</span>
+              <span class="dc-action" data-i18n="dl_action">Скачать ↓</span>
             </div>
           </a>
         </div>
 
-        <!-- Linux Packages (Placeholders) -->
         <div class="downloads-grid" data-os-pane="linux">
-          <a class="download-card recommended" href="#downloads" data-placeholder="true">
+          <a class="download-card recommended" href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/Better.Music_1.0.0_amd64.AppImage">
             <div class="dc-top">
               <span class="dc-ext">.AppImage</span>
               <span class="dc-badge" data-i18n="badge_universal">Универсальный</span>
@@ -217,12 +272,12 @@
             <h3 data-i18n="lin_appimage_title">AppImage</h3>
             <p data-i18n="lin_appimage_desc">Запускается на любом дистрибутиве Linux без установки.</p>
             <div class="dc-footer">
-              <span class="dc-size">~10 MB</span>
-              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
+              <span class="dc-size">~79.5 MB</span>
+              <span class="dc-action" data-i18n="dl_action">Скачать ↓</span>
             </div>
           </a>
 
-          <a class="download-card" href="#downloads" data-placeholder="true">
+          <a class="download-card" href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/Better.Music_1.0.0_amd64.deb">
             <div class="dc-top">
               <span class="dc-ext">.DEB</span>
               <span class="dc-tag">Debian / Ubuntu</span>
@@ -230,12 +285,12 @@
             <h3 data-i18n="lin_deb_title">DEB-пакет</h3>
             <p data-i18n="lin_deb_desc">Для Ubuntu, Debian, Linux Mint и производных дистрибутивов.</p>
             <div class="dc-footer">
-              <span class="dc-size">~7.5 MB</span>
-              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
+              <span class="dc-size">~4.9 MB</span>
+              <span class="dc-action" data-i18n="dl_action">Скачать ↓</span>
             </div>
           </a>
 
-          <a class="download-card" href="#downloads" data-placeholder="true">
+          <a class="download-card" href="https://github.com/valdr1210/better-music-desktop/releases/download/v1.0.0/Better.Music-1.0.0-1.x86_64.rpm">
             <div class="dc-top">
               <span class="dc-ext">.RPM</span>
               <span class="dc-tag">Fedora / RHEL</span>
@@ -243,8 +298,23 @@
             <h3 data-i18n="lin_rpm_title">RPM-пакет</h3>
             <p data-i18n="lin_rpm_desc">Для Fedora, openSUSE, Red Hat и других RPM-дистрибутивов.</p>
             <div class="dc-footer">
-              <span class="dc-size">~7.5 MB</span>
-              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
+              <span class="dc-size">~4.9 MB</span>
+              <span class="dc-action" data-i18n="dl_action">Скачать ↓</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="downloads-grid downloads-grid--single" data-os-pane="android">
+          <a class="download-card recommended" href="https://github.com/valdr1210/better-music-android/releases/download/v1.0.0/better-music-android-1.0.0.apk">
+            <div class="dc-top">
+              <span class="dc-ext">.APK</span>
+              <span class="dc-badge" data-i18n="badge_recommended">Рекомендуется</span>
+            </div>
+            <h3 data-i18n="and_apk_title">APK-файл</h3>
+            <p data-i18n="and_apk_desc">Для Android 8.0 и новее. Перед установкой разрешите установку из неизвестных источников.</p>
+            <div class="dc-footer">
+              <span class="dc-size">~2.6 MB</span>
+              <span class="dc-action" data-i18n="dl_action">Скачать ↓</span>
             </div>
           </a>
         </div>
@@ -268,5 +338,6 @@
 
   <script src="./i18n.js"></script>
   <script src="./app.js"></script>
+  <script src="./hero-devices.js"></script>
 </body>
 </html>
