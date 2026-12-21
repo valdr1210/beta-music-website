@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-accent="lavender">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Better Music (Better YouTube Music Client) — быстрый и лёгкий десктоп-клиент YouTube Music на Rust и Tauri v2 в стиле Google Material Design 3.">
+  <title>Better Music — Better YouTube Music Client</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Top Navigation App Bar (M3 Top App Bar) -->
+  <header class="top-app-bar" id="topBar">
+    <div class="container top-bar-inner">
+      <a href="#hero" class="brand" aria-label="Better Music — на главную">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="./logo.svg" alt="Better Music">
+        </span>
+        <span class="brand-name">Better Music</span>
+        <span class="brand-version">v1.0.0</span>
+      </a>
+
+      <div class="top-actions">
+        <div class="lang-select-wrap">
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+          </select>
+          <svg class="lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" title="Сменить тему" aria-label="Сменить тему">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>
+            <line x1="12" y1="2" x2="12" y2="5"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="5" y2="12"/>
+            <line x1="19" y1="12" x2="22" y2="12"/>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <a href="#downloads" class="btn btn-tonal btn-sm" data-i18n="btn_download_short">Скачать</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span data-i18n="hero_title_1">YouTube Music</span><br>
+            <span data-i18n="hero_title_2">без </span><span class="text-primary" data-i18n="hero_title_accent">ничего лишнего</span>
+          </h1>
+
+          <p class="hero-desc" data-i18n="hero_desc">
+            Быстрый десктоп-клиент весом ~9 МБ. Встроенный блокировщик рекламы, SponsorBlock, синхронизированный текст, визуализатор спектра и темы оформления.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#downloads" id="primaryDownloadBtn" class="btn btn-filled btn-lg">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
+              <span id="primaryDownloadText" data-i18n="btn_dl_win">Скачать для Windows (.exe)</span>
+            </a>
+            <a href="#features" class="btn btn-outlined btn-lg" data-i18n="btn_features">
+              Возможности
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="features_eyebrow">Почему Better Music</span>
+          <h2 class="section-title" data-i18n="features_title">Сделано для комфортной музыки</h2>
+          <p class="section-subtitle" data-i18n="features_subtitle">
+            Никакого тяжёлого Electron и лишней нагрузки — чистый Rust, Material Design 3 и встроенные плагины из коробки.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9a1.5 1.5 0 0 0 1.5-1.5c0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-1a1.5 1.5 0 0 1 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+            </div>
+            <h3 data-i18n="feat_1_title">Темы и свой CSS</h3>
+            <p data-i18n="feat_1_desc">Готовые пресеты «Стекло», «AMOLED» и «Gruvbox», выбор акцентного цвета, Ambient-подсветка и встроенный редактор CSS.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 14-4-4 1.41-1.41L11 12.17l4.59-4.58L17 9l-6 6z"/></svg>
+            </div>
+            <h3 data-i18n="feat_2_title">Блокировщик рекламы и SponsorBlock</h3>
+            <p data-i18n="feat_2_desc">Убирает прероллы, промо-баннеры и вкладку подписки, а также автоматически пропускает спонсорские вставки, интро и аутро.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+            </div>
+            <h3 data-i18n="feat_3_title">Синхронизированный текст</h3>
+            <p data-i18n="feat_3_desc">Караоке-подсветка строк прямо во встроенной вкладке «Текст» с выбором провайдера (LRCLIB, Lyrics.ovh, YouTube Music) и таймкодами.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 18h3V6H4v12zm5 0h3V3H9v15zm5 0h3V9h-3v9zm5 0h3v-6h-3v6z"/></svg>
+            </div>
+            <h3 data-i18n="feat_4_title">Визуализатор спектра</h3>
+            <p data-i18n="feat_4_desc">Плавный WebAudio-спектр над панелью плеера (столбики, центр, волна) с настройкой высоты, прозрачности и цвета.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg>
+            </div>
+            <h3 data-i18n="feat_5_title">Нативный Rust + Tauri v2</h3>
+            <p data-i18n="feat_5_desc">Один файл ~9 МБ без Electron. Поддержка медиа-клавиш, трея, автозапуска и автоматическое продолжение последнего трека.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            </div>
+            <h3 data-i18n="feat_6_title">Гибкий прокси и управление</h3>
+            <p data-i18n="feat_6_desc">Системный прокси Windows, прямое подключение или свой SOCKS5/HTTP, плюс точная громкость колёсиком мыши и пропуск дизлайков.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads Section -->
+    <section class="section section-alt" id="downloads">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="dl_title">Скачать Better Music</h2>
+          <p class="section-subtitle" data-i18n="dl_subtitle">
+            Выберите платформу и формат сборки.
+          </p>
+        </div>
+
+        <div class="os-switcher-wrap">
+          <div class="segmented-control" role="tablist" aria-label="Операционная система">
+            <button class="seg-btn active" data-os="windows" role="tab" aria-selected="true" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.2L21 2.8V11.5H11.5V4.2ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.8V12.5Z"/></svg>
+              <span>Windows (x64)</span>
+            </button>
+            <button class="seg-btn" data-os="linux" role="tab" aria-selected="false" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C9.5 2 8 3.9 8 6.3c0 1.1-.4 2.1-1.3 3.4-1.1 1.6-2.2 3.5-2.2 5.3 0 1 .7 1.6 1.4 1.3.4-.2.8-.7 1.2-1.6.1 1.3.7 2.5 1.4 3.4-.9.4-1.5 1-1.5 1.7 0 .9 1 1.5 2.4 1.5 1 0 1.7-.3 2.1-.8h1c.4.5 1.1.8 2.1.8 1.4 0 2.4-.6 2.4-1.5 0-.7-.6-1.3-1.5-1.7.7-.9 1.2-2.1 1.4-3.4.4.7.8 1.2 1.2 1.4.7.3 1.4-.3 1.4-1.3 0-1.8-1.1-3.7-2.2-5.3C16.4 8.4 16 7.4 16 6.3 16 3.9 14.5 2 12 2zm-1.6 4.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.2 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm-3.4 2.5L12 10.2l1.8-1.5c-.5-.3-1.1-.4-1.8-.4s-1.3.1-1.8.4zm1.8 2.6c-1.8 0-3.1 1.8-3.1 4.2 0 1.9 1.1 3.3 3.1 3.3s3.1-1.4 3.1-3.3c0-2.4-1.3-4.2-3.1-4.2z"/></svg>
+              <span>Linux (x64)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Windows Packages (Placeholders) -->
+        <div class="downloads-grid active" data-os-pane="windows">
+          <a class="download-card recommended" href="#downloads" data-placeholder="true">
+            <div class="dc-top">
+              <span class="dc-ext">.EXE</span>
+              <span class="dc-badge" data-i18n="badge_recommended">Рекомендуется</span>
+            </div>
+            <h3 data-i18n="win_port_title">Portable (.exe)</h3>
+            <p data-i18n="win_port_desc">Один исполняемый файл без установки — запускается из любой папки.</p>
+            <div class="dc-footer">
+              <span class="dc-size">~9.2 MB</span>
+              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
+            </div>
+          </a>
+
+          <a class="download-card" href="#downloads" data-placeholder="true">
+            <div class="dc-top">
+              <span class="dc-ext">.EXE</span>
+              <span class="dc-tag">Setup</span>
+            </div>
+            <h3 data-i18n="win_setup_title">Установщик (Setup)</h3>
+            <p data-i18n="win_setup_desc">Классический установщик с ярлыком на рабочем столе и в меню «Пуск».</p>
+            <div class="dc-footer">
+              <span class="dc-size">~7.5 MB</span>
+              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
+            </div>
+          </a>
+
+          <a class="download-card" href="#downloads" data-placeholder="true">
+            <div class="dc-top">
+              <span class="dc-ext">.MSI</span>
+              <span class="dc-tag">Installer</span>
+            </div>
+            <h3 data-i18n="win_msi_title">Windows Installer</h3>
+            <p data-i18n="win_msi_desc">Стандартный MSI-пакет для установки в систему Windows.</p>
+            <div class="dc-footer">
+              <span class="dc-size">~8.0 MB</span>
+              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Linux Packages (Placeholders) -->
+        <div class="downloads-grid" data-os-pane="linux">
+          <a class="download-card recommended" href="#downloads" data-placeholder="true">
+            <div class="dc-top">
+              <span class="dc-ext">.AppImage</span>
+              <span class="dc-badge" data-i18n="badge_universal">Универсальный</span>
+            </div>
+            <h3 data-i18n="lin_appimage_title">AppImage</h3>
+            <p data-i18n="lin_appimage_desc">Запускается на любом дистрибутиве Linux без установки.</p>
+            <div class="dc-footer">
+              <span class="dc-size">~10 MB</span>
+              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
+            </div>
+          </a>
+
+          <a class="download-card" href="#downloads" data-placeholder="true">
+            <div class="dc-top">
+              <span class="dc-ext">.DEB</span>
+              <span class="dc-tag">Debian / Ubuntu</span>
+            </div>
+            <h3 data-i18n="lin_deb_title">DEB-пакет</h3>
+            <p data-i18n="lin_deb_desc">Для Ubuntu, Debian, Linux Mint и производных дистрибутивов.</p>
+            <div class="dc-footer">
+              <span class="dc-size">~7.5 MB</span>
+              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
+            </div>
+          </a>
+
+          <a class="download-card" href="#downloads" data-placeholder="true">
+            <div class="dc-top">
+              <span class="dc-ext">.RPM</span>
+              <span class="dc-tag">Fedora / RHEL</span>
+            </div>
+            <h3 data-i18n="lin_rpm_title">RPM-пакет</h3>
+            <p data-i18n="lin_rpm_desc">Для Fedora, openSUSE, Red Hat и других RPM-дистрибутивов.</p>
+            <div class="dc-footer">
+              <span class="dc-size">~7.5 MB</span>
+              <span class="dc-action" data-i18n="dl_placeholder">Скоро →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">Better Music</span>
+        <span class="footer-copy" data-i18n="footer_copy">Open Source • MIT License • Не является официальным продуктом Google / YouTube</span>
+      </div>
+      <div class="footer-links">
+        <a href="#downloads" data-i18n="footer_releases">Релизы</a>
+        <a href="#features" data-i18n="footer_features">Возможности</a>
+        <a href="#hero" data-i18n="footer_top">Наверх</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
