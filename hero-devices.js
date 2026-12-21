@@ -5,7 +5,7 @@
   const devices = Array.from(stage.querySelectorAll('.device'));
   if (!devices.length) return;
 
-  const HOLD_MS = 5600;
+  const HOLD_MS = 2800;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- shader: same liquid-wave as the "Your mix" card in the apps ----
@@ -198,7 +198,7 @@
     if (prev) {
       prev.classList.remove('is-active');
       prev.classList.add('is-leaving');
-      setTimeout(() => prev.classList.remove('is-leaving'), 800);
+      setTimeout(() => prev.classList.remove('is-leaving'), 520);
     }
     const el = devices[next];
     el.classList.remove('is-leaving');

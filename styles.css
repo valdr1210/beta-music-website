@@ -1260,8 +1260,8 @@ main {
   justify-content: center;
   opacity: 0;
   transform: translateX(7cqw) scale(0.97);
-  transition: opacity 600ms var(--md-sys-motion-standard),
-              transform 700ms var(--md-sys-motion-standard);
+  transition: opacity 420ms var(--md-sys-motion-standard),
+              transform 480ms var(--md-sys-motion-standard);
   pointer-events: none;
 }
 .device.is-active {
