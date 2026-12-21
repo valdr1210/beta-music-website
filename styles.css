@@ -1237,6 +1237,9 @@ main {
   margin-inline: auto;
   aspect-ratio: 5 / 4;
   container-type: inline-size;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
 }
 
 .device {
@@ -1259,18 +1262,22 @@ main {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transform: translateX(7cqw) scale(0.97);
-  transition: opacity 420ms var(--md-sys-motion-standard),
-              transform 480ms var(--md-sys-motion-standard);
+  transform: translateX(105%) scale(0.94);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 520ms ease;
   pointer-events: none;
+  will-change: transform, opacity;
+}
+.device.is-instant {
+  transition: none !important;
 }
 .device.is-active {
   opacity: 1;
-  transform: none;
+  transform: translateX(0) scale(1);
 }
 .device.is-leaving {
   opacity: 0;
-  transform: translateX(-7cqw) scale(0.97);
+  transform: translateX(-105%) scale(0.94);
 }
 
 .dv-col {

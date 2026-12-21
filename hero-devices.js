@@ -198,10 +198,21 @@
     if (prev) {
       prev.classList.remove('is-active');
       prev.classList.add('is-leaving');
-      setTimeout(() => prev.classList.remove('is-leaving'), 520);
+      setTimeout(() => {
+        prev.classList.add('is-instant');
+        prev.classList.remove('is-leaving');
+        void prev.offsetWidth;
+        prev.classList.remove('is-instant');
+      }, 720);
     }
     const el = devices[next];
-    el.classList.remove('is-leaving');
+    if (prev) {
+      // Snap incoming device to the right edge first so it glides across like a conveyor belt
+      el.classList.add('is-instant');
+      el.classList.remove('is-leaving', 'is-active');
+      void el.offsetWidth;
+      el.classList.remove('is-instant');
+    }
     el.classList.add('is-active');
     current = next;
   }
