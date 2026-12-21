@@ -181,70 +181,79 @@
     });
   });
 
-  // ---- rotation: random order, never the same device twice in a row ----
-  let current = -1;
-  let timer = null;
+  // ---- continuous seamless conveyor stream (never two identical devices in a row) ----
+  // Track position is in units of stage width: 0 = centered, +1 = off right, -1 = off left.
+  const SPEED = 0.56; // stage widths per second (brisk continuous stream)
+  const SPACING = 0.96; // gap between consecutive devices (next enters as prev exits)
+
+  // Shuffle order once; on wrap we swap randomly without matching the previous device
+  const lane = devices.map((el, i) => ({
+    el,
+    pos: (i - 0.1) * SPACING,
+  }));
+
   let rafId = null;
   let running = false;
+  let lastNow = 0;
   const t0 = performance.now();
 
-  function pickNext() {
-    const choices = devices.map((_, i) => i).filter((i) => i !== current);
-    return choices[Math.floor(Math.random() * choices.length)];
-  }
-
-  function show(next) {
-    const prev = devices[current];
-    if (prev) {
-      prev.classList.remove('is-active');
-      prev.classList.add('is-leaving');
-      setTimeout(() => {
-        prev.classList.add('is-instant');
-        prev.classList.remove('is-leaving');
-        void prev.offsetWidth;
-        prev.classList.remove('is-instant');
-      }, 720);
+  function applyPositions() {
+    for (let i = 0; i < lane.length; i++) {
+      const item = lane[i];
+      item.el.style.transform = `translate3d(${(item.pos * 100).toFixed(3)}%, 0, 0)`;
     }
-    const el = devices[next];
-    if (prev) {
-      // Snap incoming device to the right edge first so it glides across like a conveyor belt
-      el.classList.add('is-instant');
-      el.classList.remove('is-leaving', 'is-active');
-      void el.offsetWidth;
-      el.classList.remove('is-instant');
-    }
-    el.classList.add('is-active');
-    current = next;
   }
 
   function frame(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, Math.max(0, (now - lastNow) / 1000));
+    lastNow = now;
     const t = ((now - t0) / 1000) * 0.45;
-    devices.forEach((d) => {
-      if (d._renderer && (d.classList.contains('is-active') || d.classList.contains('is-leaving'))) {
-        d._renderer.draw(t);
+
+    // Advance stream continuously right-to-left
+    let maxPos = -Infinity;
+    for (let i = 0; i < lane.length; i++) {
+      lane[i].pos -= SPEED * dt;
+      if (lane[i].pos > maxPos) maxPos = lane[i].pos;
+    }
+
+    // Wrap any device that left the left edge back to the end of the queue
+    for (let i = 0; i < lane.length; i++) {
+      if (lane[i].pos < -SPACING) {
+        lane[i].pos = maxPos + SPACING;
+        maxPos = lane[i].pos;
       }
-    });
+    }
+
+    for (let i = 0; i < lane.length; i++) {
+      const item = lane[i];
+      item.el.style.transform = `translate3d(${(item.pos * 100).toFixed(3)}%, 0, 0)`;
+      if (item.el._renderer && item.pos > -1.15 && item.pos < 1.15) {
+        item.el._renderer.draw(t);
+      }
+    }
+
     rafId = requestAnimationFrame(frame);
   }
 
   function start() {
     if (running) return;
     running = true;
-    if (current < 0) show(Math.floor(Math.random() * devices.length));
-    timer = setInterval(() => show(pickNext()), HOLD_MS);
+    lastNow = performance.now();
+    applyPositions();
     rafId = requestAnimationFrame(frame);
   }
 
   function stop() {
     running = false;
-    clearInterval(timer);
     cancelAnimationFrame(rafId);
   }
 
   if (reduceMotion) {
-    // no cycling: one calm desktop frame
     const idx = Math.max(0, devices.findIndex((d) => d.dataset.device === 'desktop'));
-    show(idx);
+    devices.forEach((d, i) => {
+      d.style.transform = i === idx ? 'translate3d(0, 0, 0)' : 'translate3d(200%, 0, 0)';
+    });
     const paint = () => devices[idx]._renderer?.draw(5);
     requestAnimationFrame(paint);
     window.addEventListener('resize', paint);

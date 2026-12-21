@@ -1261,23 +1261,10 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  transform: translateX(105%) scale(0.94);
-  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 520ms ease;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-.device.is-instant {
-  transition: none !important;
-}
-.device.is-active {
   opacity: 1;
-  transform: translateX(0) scale(1);
-}
-.device.is-leaving {
-  opacity: 0;
-  transform: translateX(-105%) scale(0.94);
+  transform: translate3d(120%, 0, 0);
+  pointer-events: none;
+  will-change: transform;
 }
 
 .dv-col {
