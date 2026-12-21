@@ -1074,6 +1074,7 @@ main {
   justify-items: stretch;
   align-items: center;
   text-align: left;
+  transform: translateY(-96px);
 }
 
 .hero-copy {
@@ -1659,6 +1660,7 @@ a.download-card { color: inherit; text-decoration: none; }
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 40px;
+    transform: none;
   }
   .device-stage { max-width: 520px; }
 }
