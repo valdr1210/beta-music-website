@@ -113,4 +113,58 @@
     link.classList.toggle('btn-filled', match);
     link.classList.toggle('btn-tonal', !match);
   });
+
+  // 4. Auto-update download links, sizes, version badge & SHA256 from latest GitHub Releases
+  function formatSizeMB(bytes) {
+    if (!bytes || bytes <= 0) return '';
+    return `~${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function applyAsset(selector, asset) {
+    if (!asset?.browser_download_url) return;
+    document.querySelectorAll(selector).forEach((el) => {
+      el.setAttribute('href', asset.browser_download_url);
+      const sizeEl = el.querySelector('.dc-size');
+      if (sizeEl && asset.size) sizeEl.textContent = formatSizeMB(asset.size);
+      const shaBtn = el.querySelector('[data-sha256]');
+      if (shaBtn && typeof asset.digest === 'string' && asset.digest.startsWith('sha256:')) {
+        shaBtn.setAttribute('data-sha256', asset.digest.slice(7));
+      }
+    });
+  }
+
+  async function syncLatestReleases() {
+    try {
+      const [deskRes, andRes] = await Promise.allSettled([
+        fetch('https://api.github.com/repos/valdr1210/better-music-desktop/releases/latest'),
+        fetch('https://api.github.com/repos/valdr1210/better-music-android/releases/latest'),
+      ]);
+
+      if (deskRes.status === 'fulfilled' && deskRes.value.ok) {
+        const rel = await deskRes.value.json();
+        const badge = document.querySelector('.brand-version');
+        if (badge && rel.tag_name) badge.textContent = rel.tag_name;
+        const assets = Array.isArray(rel.assets) ? rel.assets : [];
+        const exe = assets.find((a) => /\.exe$/i.test(a.name));
+        const appImage = assets.find((a) => /\.AppImage$/i.test(a.name));
+        const deb = assets.find((a) => /\.deb$/i.test(a.name));
+        const rpm = assets.find((a) => /\.rpm$/i.test(a.name));
+        applyAsset('[data-hero-dl="windows"], .download-card[href$=".exe"]', exe);
+        applyAsset('[data-hero-dl="linux"], .download-card[href$=".AppImage"]', appImage);
+        applyAsset('.download-card[href$=".deb"]', deb);
+        applyAsset('.download-card[href$=".rpm"]', rpm);
+      }
+
+      if (andRes.status === 'fulfilled' && andRes.value.ok) {
+        const rel = await andRes.value.json();
+        const assets = Array.isArray(rel.assets) ? rel.assets : [];
+        const apk = assets.find((a) => /\.apk$/i.test(a.name));
+        applyAsset('[data-hero-dl="android"], .download-card[href$=".apk"]', apk);
+      }
+    } catch (_) {
+      // Offline, rate-limited, or private repos — keep bundled v1.0.0 metadata
+    }
+  }
+
+  syncLatestReleases();
 })();
