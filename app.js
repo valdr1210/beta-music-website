@@ -179,7 +179,7 @@
   // 4. Auto-update download links, sizes, version badge & SHA256 from latest GitHub Releases
   function formatSizeMB(bytes) {
     if (!bytes || bytes <= 0) return '';
-    return `~${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
   }
 
   function applyAsset(selector, asset) {
