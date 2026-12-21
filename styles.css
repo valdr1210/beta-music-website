@@ -1233,13 +1233,13 @@ main {
 .device-stage {
   position: relative;
   width: 100%;
-  max-width: 600px;
+  max-width: 720px;
   margin-inline: auto;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 16 / 10;
   container-type: inline-size;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 
 .device {
@@ -1257,12 +1257,14 @@ main {
   --app-accent: #EADDFF;
 
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 1;
-  transform: translate3d(120%, 0, 0);
+  transform: translate3d(120cqw, 0, 0);
   pointer-events: none;
   will-change: transform;
 }

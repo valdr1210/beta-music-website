@@ -181,28 +181,28 @@
     });
   });
 
-  // ---- continuous seamless conveyor stream (never two identical devices in a row) ----
-  // Track position is in units of stage width: 0 = centered, +1 = off right, -1 = off left.
-  const SPEED = 0.56; // stage widths per second (brisk continuous stream)
-  const SPACING = 0.96; // gap between consecutive devices (next enters as prev exits)
+  // ---- true conveyor belt: equal gaps based on each device's actual width ----
+  const WIDTH_CQW = {
+    phone: 28,
+    desktop: 80,
+    laptop: 80,
+  };
+  const GAP = 14; // identical gap (in cqw) between every pair of devices
+  const SPEED = 34; // constant speed (cqw per second)
 
-  // Shuffle order once; on wrap we swap randomly without matching the previous device
-  const lane = devices.map((el, i) => ({
-    el,
-    pos: (i - 0.1) * SPACING,
-  }));
+  // Pack all devices tightly end-to-end starting slightly inside the stage
+  let cursor = 6;
+  const lane = devices.map((el) => {
+    const w = WIDTH_CQW[el.dataset.device] || 60;
+    const item = { el, w, x: cursor };
+    cursor += w + GAP;
+    return item;
+  });
 
   let rafId = null;
   let running = false;
   let lastNow = 0;
   const t0 = performance.now();
-
-  function applyPositions() {
-    for (let i = 0; i < lane.length; i++) {
-      const item = lane[i];
-      item.el.style.transform = `translate3d(${(item.pos * 100).toFixed(3)}%, 0, 0)`;
-    }
-  }
 
   function frame(now) {
     if (!running) return;
@@ -210,25 +210,25 @@
     lastNow = now;
     const t = ((now - t0) / 1000) * 0.45;
 
-    // Advance stream continuously right-to-left
-    let maxPos = -Infinity;
+    let maxRight = -Infinity;
     for (let i = 0; i < lane.length; i++) {
-      lane[i].pos -= SPEED * dt;
-      if (lane[i].pos > maxPos) maxPos = lane[i].pos;
+      lane[i].x -= SPEED * dt;
+      const r = lane[i].x + lane[i].w;
+      if (r > maxRight) maxRight = r;
     }
 
-    // Wrap any device that left the left edge back to the end of the queue
+    // Wrap devices that fully exited the left edge onto the back of the belt with exact GAP
     for (let i = 0; i < lane.length; i++) {
-      if (lane[i].pos < -SPACING) {
-        lane[i].pos = maxPos + SPACING;
-        maxPos = lane[i].pos;
+      if (lane[i].x + lane[i].w < -6) {
+        lane[i].x = maxRight + GAP;
+        maxRight = lane[i].x + lane[i].w;
       }
     }
 
     for (let i = 0; i < lane.length; i++) {
       const item = lane[i];
-      item.el.style.transform = `translate3d(${(item.pos * 100).toFixed(3)}%, 0, 0)`;
-      if (item.el._renderer && item.pos > -1.15 && item.pos < 1.15) {
+      item.el.style.transform = `translate3d(${item.x.toFixed(3)}cqw, 0, 0)`;
+      if (item.el._renderer && item.x + item.w > -4 && item.x < 104) {
         item.el._renderer.draw(t);
       }
     }
@@ -240,7 +240,9 @@
     if (running) return;
     running = true;
     lastNow = performance.now();
-    applyPositions();
+    for (let i = 0; i < lane.length; i++) {
+      lane[i].el.style.transform = `translate3d(${lane[i].x.toFixed(3)}cqw, 0, 0)`;
+    }
     rafId = requestAnimationFrame(frame);
   }
 
@@ -252,7 +254,7 @@
   if (reduceMotion) {
     const idx = Math.max(0, devices.findIndex((d) => d.dataset.device === 'desktop'));
     devices.forEach((d, i) => {
-      d.style.transform = i === idx ? 'translate3d(0, 0, 0)' : 'translate3d(200%, 0, 0)';
+      d.style.transform = i === idx ? 'translate3d(10cqw, 0, 0)' : 'translate3d(200cqw, 0, 0)';
     });
     const paint = () => devices[idx]._renderer?.draw(5);
     requestAnimationFrame(paint);
