@@ -1312,14 +1312,14 @@ main {
   gap: 1cqw;
   overflow: hidden;
   border-radius: 2.2cqw;
-  background: radial-gradient(120% 130% at 22% 18%, #5b3f9a 0%, #2a1f45 55%, #141218 100%);
-  border: 1px solid rgba(234, 221, 255, 0.14);
+  background: var(--app-bg);
+  border: none;
 }
 .mix-canvas {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
   display: block;
 }
 .mix-title {
