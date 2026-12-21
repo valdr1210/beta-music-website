@@ -1,11 +1,11 @@
 (() => {
   const stage = document.getElementById('deviceStage');
-  if (!stage) return;
+  const morph = document.getElementById('morphDevice');
+  if (!stage || !morph) return;
 
-  const devices = Array.from(stage.querySelectorAll('.device'));
-  if (!devices.length) return;
-
-  const HOLD_MS = 2800;
+  const canvas = morph.querySelector('.mix-canvas');
+  const MODES = ['phone', 'desktop', 'laptop'];
+  const HOLD_MS = 2600;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- shader: same liquid-wave as the "Your mix" card in the apps ----
@@ -48,7 +48,6 @@
     }
   `;
 
-  // Palette derived from the default accent #EADDFF, same maths as the apps.
   function rgbToHsv(r, g, b) {
     const max = Math.max(r, g, b);
     const min = Math.min(r, g, b);
@@ -93,7 +92,6 @@
     ];
   }
 
-  let PALETTE = computePalette('#EADDFF');
   const ACCENT_HEX = {
     lavender: '#EADDFF',
     emerald: '#86efac',
@@ -102,10 +100,10 @@
     rose: '#fda4af',
   };
   const initAccent = document.documentElement.getAttribute('data-accent') || 'lavender';
-  PALETTE = computePalette(ACCENT_HEX[initAccent] || '#EADDFF');
+  let PALETTE = computePalette(ACCENT_HEX[initAccent] || '#EADDFF');
 
-  function makeRenderer(canvas) {
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  function makeRenderer(el) {
+    const gl = el.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
     if (!gl) return null;
 
     const compile = (type, src) => {
@@ -153,11 +151,11 @@
       setPalette: applyPalette,
       draw(timeSec) {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-        const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
-        if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w;
-          canvas.height = h;
+        const w = Math.max(1, Math.floor(el.clientWidth * dpr));
+        const h = Math.max(1, Math.floor(el.clientHeight * dpr));
+        if (el.width !== w || el.height !== h) {
+          el.width = w;
+          el.height = h;
           gl.viewport(0, 0, w, h);
         }
         gl.uniform1f(u.time, timeSec);
@@ -167,113 +165,56 @@
     };
   }
 
-  devices.forEach((device) => {
-    const canvas = device.querySelector('.mix-canvas');
-    device._renderer = canvas ? makeRenderer(canvas) : null;
-  });
+  const renderer = canvas ? makeRenderer(canvas) : null;
 
   window.addEventListener('bm:accentchange', (e) => {
     const hex = e.detail?.hex || ACCENT_HEX[e.detail?.name] || '#EADDFF';
     PALETTE = computePalette(hex);
-    devices.forEach((d) => {
-      d.style.setProperty('--app-accent', hex);
-      d._renderer?.setPalette();
-    });
+    morph.style.setProperty('--app-accent', hex);
+    renderer?.setPalette();
   });
 
-  // ---- true conveyor belt: equal gaps based on each device's scaled width (0.76x) ----
-  const WIDTH_CQW = {
-    phone: 21.3,
-    desktop: 60.8,
-    laptop: 60.8,
-  };
-  const GAP = 10; // identical gap (in cqw) between every pair of devices
-  const SPEED = 26; // constant speed (cqw per second)
+  // ---- smooth morph loop: phone -> desktop -> laptop -> phone ----
+  let modeIdx = 1; // start on desktop
+  morph.dataset.mode = MODES[modeIdx];
 
-  // Pack all devices tightly end-to-end starting slightly inside the stage
-  let cursor = 6;
-  const lane = devices.map((el) => {
-    const w = WIDTH_CQW[el.dataset.device] || 60;
-    const item = { el, w, x: cursor };
-    cursor += w + GAP;
-    return item;
-  });
-
+  let timerId = null;
   let rafId = null;
   let running = false;
-  let lastNow = 0;
   const t0 = performance.now();
 
-  function frame(now) {
+  function tick(now) {
     if (!running) return;
-    const dt = Math.min(0.05, Math.max(0, (now - lastNow) / 1000));
-    lastNow = now;
-    const t = ((now - t0) / 1000) * 0.45;
-
-    let maxRight = -Infinity;
-    for (let i = 0; i < lane.length; i++) {
-      lane[i].x -= SPEED * dt;
-      const r = lane[i].x + lane[i].w;
-      if (r > maxRight) maxRight = r;
-    }
-
-    // Wrap devices that fully exited the left edge onto the back of the belt with exact GAP
-    for (let i = 0; i < lane.length; i++) {
-      if (lane[i].x + lane[i].w < -6) {
-        lane[i].x = maxRight + GAP;
-        maxRight = lane[i].x + lane[i].w;
-      }
-    }
-
-    for (let i = 0; i < lane.length; i++) {
-      const item = lane[i];
-      item.el.style.transform = `translate3d(${item.x.toFixed(3)}cqw, 0, 0)`;
-      if (item.el._renderer && item.x + item.w > -4 && item.x < 104) {
-        item.el._renderer.draw(t);
-      }
-    }
-
-    rafId = requestAnimationFrame(frame);
+    if (renderer) renderer.draw(((now - t0) / 1000) * 0.45);
+    rafId = requestAnimationFrame(tick);
   }
 
   function start() {
     if (running) return;
     running = true;
-    lastNow = performance.now();
-    for (let i = 0; i < lane.length; i++) {
-      lane[i].el.style.transform = `translate3d(${lane[i].x.toFixed(3)}cqw, 0, 0)`;
+    rafId = requestAnimationFrame(tick);
+    if (!reduceMotion && !timerId) {
+      timerId = setInterval(() => {
+        modeIdx = (modeIdx + 1) % MODES.length;
+        morph.dataset.mode = MODES[modeIdx];
+      }, HOLD_MS);
     }
-    rafId = requestAnimationFrame(frame);
   }
 
   function stop() {
     running = false;
-    cancelAnimationFrame(rafId);
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (timerId) { clearInterval(timerId); timerId = null; }
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
+  });
 
   if (reduceMotion) {
-    const idx = Math.max(0, devices.findIndex((d) => d.dataset.device === 'desktop'));
-    devices.forEach((d, i) => {
-      d.style.transform = i === idx ? 'translate3d(10cqw, 0, 0)' : 'translate3d(200cqw, 0, 0)';
-    });
-    const paint = () => devices[idx]._renderer?.draw(5);
-    requestAnimationFrame(paint);
-    window.addEventListener('resize', paint);
-    return;
+    renderer?.draw(0);
+  } else {
+    start();
   }
-
-  let inView = true;
-  const sync = () => {
-    if (inView && !document.hidden) start();
-    else stop();
-  };
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      inView = entries[0]?.isIntersecting ?? true;
-      sync();
-    }).observe(stage);
-  }
-  document.addEventListener('visibilitychange', sync);
-  sync();
 })();
