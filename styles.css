@@ -1117,130 +1117,72 @@ main {
   }
 }
 
-/* Interactive accent color button & popover (M3 Expressive) */
-.accent-menu {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.accent-trigger {
-  position: relative;
-}
-
-.accent-trigger-dot {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background-color: var(--md-sys-color-primary);
-  box-shadow: 0 0 0 2px var(--md-sys-color-surface), 0 0 0 3.5px var(--md-sys-color-outline-variant);
-  transition: transform 180ms var(--md-sys-motion-standard),
-              background-color 180ms var(--md-sys-motion-standard);
-}
-
-.accent-trigger:hover .accent-trigger-dot {
-  transform: scale(1.12);
-}
-
-.accent-popover {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  z-index: 80;
+/* Interactive accent bar grounded directly beneath the device stage */
+.hero-stage-wrap {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px;
-  min-width: 176px;
-  border-radius: 18px;
-  background-color: var(--md-sys-color-surface-container);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  box-shadow: var(--md-sys-elevation-2);
-  opacity: 0;
-  transform: translateY(-6px) scale(0.96);
-  transform-origin: top right;
-  pointer-events: none;
-  transition: opacity 180ms var(--md-sys-motion-standard),
-              transform 220ms var(--md-sys-motion-standard);
-}
-
-.accent-menu.open .accent-popover {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-}
-
-.accent-swatches {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 14px;
 }
 
-.accent-dot {
-  width: 24px;
-  height: 24px;
+.device-stage {
+  cursor: pointer;
+}
+
+.stage-accent-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.stage-dot {
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   border: 2px solid transparent;
   background-color: var(--swatch);
   cursor: pointer;
   padding: 0;
-  transition: transform 140ms var(--md-sys-motion-standard),
-              border-color 140ms var(--md-sys-motion-standard);
+  transition: transform 160ms var(--md-sys-motion-standard),
+              border-color 160ms var(--md-sys-motion-standard);
 }
 
-.accent-dot:hover {
-  transform: scale(1.15);
+.stage-dot:hover {
+  transform: scale(1.18);
 }
 
-.accent-dot.active {
+.stage-dot.active {
   border-color: var(--md-sys-color-on-surface);
-  transform: scale(1.08);
+  transform: scale(1.14);
 }
 
-.accent-custom {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 9999px;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  background-color: var(--md-sys-color-surface-container-low);
-  cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease;
+.stage-accent-sep {
+  width: 1px;
+  height: 14px;
+  background-color: var(--md-sys-color-outline-variant);
+  margin: 0 2px;
 }
 
-.accent-custom:hover {
-  border-color: var(--md-sys-color-primary);
-  background-color: var(--md-sys-color-secondary-container);
-}
-
-.accent-custom input[type="color"] {
-  position: absolute;
-  width: 0;
-  height: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.accent-custom-ring {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
-  background-color: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-}
-
-.accent-custom-hex {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+.stage-accent-name {
   font-size: 12px;
   font-weight: 600;
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface-variant);
+  min-width: 56px;
+}
+
+/* Tactile pulse when cycling color directly on the device preview */
+.device-stage.is-pulsing .device.is-active {
+  animation: bm-stage-pulse 320ms var(--md-sys-motion-standard);
+}
+
+@keyframes bm-stage-pulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(0.975); }
+  100% { transform: scale(1); }
 }
 
 /* SHA256 copy button inside download card footer */

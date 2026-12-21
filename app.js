@@ -25,7 +25,7 @@
     });
   }
 
-  // 1b. Interactive Accent Color Menu + Live Custom Color Picker
+  // 1b. Interactive Accent Bar tied directly to the Hero Device Stage
   const ACCENT_HEX = {
     lavender: '#EADDFF',
     emerald: '#86efac',
@@ -33,84 +33,53 @@
     sunset: '#fdba74',
     rose: '#fda4af',
   };
+  const ACCENT_NAMES = {
+    lavender: 'Lavender',
+    emerald: 'Emerald',
+    ocean: 'Ocean',
+    sunset: 'Sunset',
+    rose: 'Rose',
+  };
+  const ACCENT_ORDER = Object.keys(ACCENT_HEX);
+  const stageAccentName = document.getElementById('stageAccentName');
+  const deviceStage = document.getElementById('deviceStage');
+  let activeAccentKey = 'lavender';
 
-  const accentMenu = document.getElementById('accentMenu');
-  const accentTrigger = document.getElementById('accentTrigger');
-  const accentCustomInput = document.getElementById('accentCustomInput');
-  const accentHexLabel = document.getElementById('accentHexLabel');
-
-  function applyCustomHex(hex) {
-    const clean = /^#[0-9a-f]{6}$/i.test(hex) ? hex.toUpperCase() : '#EADDFF';
-    html.setAttribute('data-accent', 'custom');
-    html.style.setProperty('--md-sys-color-primary', clean);
-    html.style.setProperty('--md-sys-color-on-primary', '#1D1B20');
-    html.style.setProperty('--md-sys-color-primary-container', `color-mix(in srgb, ${clean} 24%, transparent)`);
-    html.style.setProperty('--md-sys-color-on-primary-container', clean);
-    html.style.setProperty('--md-sys-color-secondary-container', `color-mix(in srgb, ${clean} 18%, transparent)`);
-    html.style.setProperty('--md-sys-color-on-secondary-container', clean);
-    store.set('better_music_accent', clean);
-    if (accentCustomInput) accentCustomInput.value = clean;
-    if (accentHexLabel) accentHexLabel.textContent = clean;
-    document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
-      btn.classList.remove('active');
-      btn.setAttribute('aria-pressed', 'false');
-    });
-    window.dispatchEvent(new CustomEvent('bm:accentchange', { detail: { name: 'custom', hex: clean } }));
+  function pulseStage() {
+    if (!deviceStage) return;
+    deviceStage.classList.remove('is-pulsing');
+    void deviceStage.offsetWidth;
+    deviceStage.classList.add('is-pulsing');
   }
 
-  function applyAccent(name) {
-    if (typeof name === 'string' && name.startsWith('#')) {
-      applyCustomHex(name);
-      return;
-    }
+  function applyAccent(name, withPulse = false) {
     const key = ACCENT_HEX[name] ? name : 'lavender';
+    activeAccentKey = key;
     const hex = ACCENT_HEX[key];
-    html.style.removeProperty('--md-sys-color-primary');
-    html.style.removeProperty('--md-sys-color-on-primary');
-    html.style.removeProperty('--md-sys-color-primary-container');
-    html.style.removeProperty('--md-sys-color-on-primary-container');
-    html.style.removeProperty('--md-sys-color-secondary-container');
-    html.style.removeProperty('--md-sys-color-on-secondary-container');
     html.setAttribute('data-accent', key);
     store.set('better_music_accent', key);
-    if (accentCustomInput) accentCustomInput.value = hex;
-    if (accentHexLabel) accentHexLabel.textContent = hex.toUpperCase();
+    if (stageAccentName) stageAccentName.textContent = ACCENT_NAMES[key];
     document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
       const on = btn.dataset.accentPick === key;
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-pressed', String(on));
     });
+    if (withPulse) pulseStage();
     window.dispatchEvent(new CustomEvent('bm:accentchange', { detail: { name: key, hex } }));
   }
 
   const savedAccent = store.get('better_music_accent') || 'lavender';
-  applyAccent(savedAccent);
+  applyAccent(savedAccent, false);
 
   document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyAccent(btn.dataset.accentPick);
-    });
+    btn.addEventListener('click', () => applyAccent(btn.dataset.accentPick, true));
   });
 
-  if (accentCustomInput) {
-    accentCustomInput.addEventListener('input', (e) => applyCustomHex(e.target.value));
-  }
-
-  if (accentTrigger && accentMenu) {
-    const closeMenu = () => {
-      accentMenu.classList.remove('open');
-      accentTrigger.setAttribute('aria-expanded', 'false');
-    };
-    accentTrigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = accentMenu.classList.toggle('open');
-      accentTrigger.setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('click', (e) => {
-      if (!accentMenu.contains(e.target)) closeMenu();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
+  // Clicking the animated device mockup itself cycles through palettes with a subtle pulse
+  if (deviceStage) {
+    deviceStage.addEventListener('click', () => {
+      const nextIdx = (ACCENT_ORDER.indexOf(activeAccentKey) + 1) % ACCENT_ORDER.length;
+      applyAccent(ACCENT_ORDER[nextIdx], true);
     });
   }
 
