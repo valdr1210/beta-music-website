@@ -181,14 +181,14 @@
     });
   });
 
-  // ---- true conveyor belt: equal gaps based on each device's actual width ----
+  // ---- true conveyor belt: equal gaps based on each device's scaled width (0.76x) ----
   const WIDTH_CQW = {
-    phone: 28,
-    desktop: 80,
-    laptop: 80,
+    phone: 21.3,
+    desktop: 60.8,
+    laptop: 60.8,
   };
-  const GAP = 14; // identical gap (in cqw) between every pair of devices
-  const SPEED = 34; // constant speed (cqw per second)
+  const GAP = 10; // identical gap (in cqw) between every pair of devices
+  const SPEED = 26; // constant speed (cqw per second)
 
   // Pack all devices tightly end-to-end starting slightly inside the stage
   let cursor = 6;
