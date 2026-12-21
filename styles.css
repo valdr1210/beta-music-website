@@ -1664,7 +1664,8 @@ a.download-card { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 640px) {
-  body { overflow-x: clip; }
+  html, body { overflow-x: clip; max-width: 100%; }
+  .top-app-bar { overflow-x: clip; }
   .container { padding: 0 18px; }
 
   .top-bar-inner { height: 60px; gap: 10px; }
@@ -1680,6 +1681,13 @@ a.download-card { color: inherit; text-decoration: none; }
   .hero-title { font-size: clamp(28px, 8.2vw, 38px); margin-bottom: 20px; }
   .hero-cta-group { gap: 8px; }
   .hero-cta-group .btn { padding: 11px 16px; }
+
+  .os-segmented {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .os-segmented::-webkit-scrollbar { display: none; }
 
   .device-stage {
     max-width: 360px;
