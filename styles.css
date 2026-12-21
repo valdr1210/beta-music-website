@@ -1642,10 +1642,19 @@ main {
   transform: scaleX(1);
 }
 
-/* ---- download cards: single-card panes ---- */
+/* ---- download cards: single-card & pair panes matching Linux 3-col card width ---- */
 .downloads-grid.downloads-grid--single {
-  grid-template-columns: minmax(260px, 380px);
+  grid-template-columns: minmax(260px, 392px);
   justify-content: center;
+}
+.downloads-grid.downloads-grid--pair {
+  grid-template-columns: repeat(2, minmax(260px, 392px));
+  justify-content: center;
+}
+@media (max-width: 640px) {
+  .downloads-grid.downloads-grid--pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 a.download-card { color: inherit; text-decoration: none; }
 
