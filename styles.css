@@ -1068,8 +1068,8 @@ main {
 }
 
 .hero-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) !important;
-  gap: 48px;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.4fr) !important;
+  gap: 36px;
   justify-items: stretch;
   align-items: center;
   text-align: left;
@@ -1233,13 +1233,13 @@ main {
 .device-stage {
   position: relative;
   width: 100%;
-  max-width: 720px;
+  max-width: 880px;
   margin-inline: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   container-type: inline-size;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
 
 .device {
