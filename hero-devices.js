@@ -193,16 +193,21 @@
   let timerId = null;
   let rafId = null;
   let running = false;
+  let inViewport = true;
+  let lastFrameAt = 0;
   const t0 = performance.now();
 
   function tick(now) {
     if (!running) return;
-    if (renderer) renderer.draw(((now - t0) / 1000) * 0.45);
+    if (renderer && now - lastFrameAt >= 33) {
+      lastFrameAt = now;
+      renderer.draw(((now - t0) / 1000) * 0.45);
+    }
     rafId = requestAnimationFrame(tick);
   }
 
   function start() {
-    if (running) return;
+    if (running || document.hidden || !inViewport) return;
     running = true;
     rafId = requestAnimationFrame(tick);
     if (!reduceMotion && !timerId) {
@@ -219,9 +224,21 @@
     if (timerId) { clearInterval(timerId); timerId = null; }
   }
 
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        inViewport = entries.some((e) => e.isIntersecting);
+        if (!inViewport) stop();
+        else if (!reduceMotion && !document.hidden) start();
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(stage);
+  }
+
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
-    else if (!reduceMotion) start();
+    else if (!reduceMotion && inViewport) start();
   });
 
   if (reduceMotion) {

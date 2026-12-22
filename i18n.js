@@ -2,11 +2,15 @@
   const DICTS = {
     ru: {
       theme_toggle_title: 'Сменить тему',
+      skip_to_content: 'Перейти к содержимому',
+      switch_accent_aria: 'Сменить акцентный цвет',
+      page_title: 'βeta Music — Клиент YouTube Music',
+      page_desc: 'βeta Music — лёгкий клиент YouTube Music для Windows, Linux и Android в стиле Material Design 3.',
       btn_download_short: 'Скачать',
       hero_badge: 'Material Design 3 • Rust + Tauri v2',
       hero_title_1: 'YouTube Music',
       hero_title_2: 'без ',
-      hero_title_accent: 'ничего лишнего',
+      hero_title_accent: 'всего лишнего',
       hero_desc: 'Клиент YouTube Music',
       btn_dl_win: 'Скачать для Windows',
       btn_dl_linux: 'Скачать для Linux',
@@ -62,6 +66,10 @@
     },
     en: {
       theme_toggle_title: 'Switch theme',
+      skip_to_content: 'Skip to content',
+      switch_accent_aria: 'Switch accent color',
+      page_title: 'βeta Music — Better YouTube Music Client',
+      page_desc: 'βeta Music — lightweight YouTube Music client for Windows, Linux and Android in Material Design 3.',
       btn_download_short: 'Download',
       hero_badge: 'Material Design 3 • Rust + Tauri v2',
       hero_title_1: 'YouTube Music',
@@ -429,26 +437,40 @@
     try { localStorage.setItem('better_music_lang', lang); } catch (_) {}
   };
   const navPrefix = (navigator.language || 'en').slice(0, 2).toLowerCase();
-  let currentLang = safeGetLang() || (DICTS[navPrefix] ? navPrefix : 'en');
-  if (!DICTS[currentLang]) currentLang = 'en';
+  let currentLang = safeGetLang() || (Object.hasOwn(DICTS, navPrefix) ? navPrefix : 'en');
+  if (!Object.hasOwn(DICTS, currentLang)) currentLang = 'en';
 
   function applyLang(lang) {
-    currentLang = DICTS[lang] ? lang : 'en';
+    currentLang = Object.hasOwn(DICTS, lang) ? lang : 'en';
     safeSetLang(currentLang);
     document.documentElement.lang = currentLang;
 
     const dict = DICTS[currentLang];
+    const fallback = DICTS.en;
+    const getStr = (k) => (Object.hasOwn(dict, k) ? dict[k] : Object.hasOwn(fallback, k) ? fallback[k] : null);
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.getAttribute('data-i18n');
-      if (dict[k]) el.textContent = dict[k];
+      const val = getStr(k);
+      if (val) el.textContent = val;
     });
     document.querySelectorAll('[data-i18n-title]').forEach((el) => {
       const k = el.getAttribute('data-i18n-title');
-      if (dict[k]) {
-        el.title = dict[k];
-        el.setAttribute('aria-label', dict[k]);
+      const val = getStr(k);
+      if (val) {
+        el.title = val;
+        el.setAttribute('aria-label', val);
       }
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-aria');
+      const val = getStr(k);
+      if (val) el.setAttribute('aria-label', val);
+    });
+    const titleVal = getStr('page_title');
+    if (titleVal) document.title = titleVal;
+    const descVal = getStr('page_desc');
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descVal && descMeta) descMeta.setAttribute('content', descVal);
 
     const select = document.getElementById('langSelect');
     if (select) select.value = currentLang;

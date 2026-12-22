@@ -12,10 +12,15 @@
 
   // 1. Theme toggle (dark / light)
   const themeToggle = document.getElementById('themeToggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const syncThemeColor = (mode) => {
+    if (themeMeta) themeMeta.setAttribute('content', mode === 'light' ? '#FEF7FF' : '#141218');
+  };
   const savedTheme = store.get('better_music_theme');
   if (savedTheme === 'light' || savedTheme === 'dark') {
     html.setAttribute('data-theme', savedTheme);
   }
+  syncThemeColor(html.getAttribute('data-theme') || 'dark');
 
   if (themeToggle) {
     const syncPressed = () => {
@@ -26,11 +31,12 @@
       const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', next);
       store.set('better_music_theme', next);
+      syncThemeColor(next);
       syncPressed();
     });
   }
 
-  // 1b. Interactive Accent Bar tied directly to the Hero Device Stage
+  // 1b. Interactive Accent Cycling tied directly to the Hero Device Stage
   const ACCENT_HEX = {
     lavender: '#EADDFF',
     emerald: '#86efac',
@@ -38,15 +44,7 @@
     sunset: '#fdba74',
     rose: '#fda4af',
   };
-  const ACCENT_NAMES = {
-    lavender: 'Lavender',
-    emerald: 'Emerald',
-    ocean: 'Ocean',
-    sunset: 'Sunset',
-    rose: 'Rose',
-  };
   const ACCENT_ORDER = Object.keys(ACCENT_HEX);
-  const stageAccentName = document.getElementById('stageAccentName');
   const deviceStage = document.getElementById('deviceStage');
   let activeAccentKey = 'lavender';
 
@@ -58,27 +56,17 @@
   }
 
   function applyAccent(name, withPulse = false) {
-    const key = ACCENT_HEX[name] ? name : 'lavender';
+    const key = Object.hasOwn(ACCENT_HEX, name) ? name : 'lavender';
     activeAccentKey = key;
     const hex = ACCENT_HEX[key];
     html.setAttribute('data-accent', key);
     store.set('better_music_accent', key);
-    if (stageAccentName) stageAccentName.textContent = ACCENT_NAMES[key];
-    document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
-      const on = btn.dataset.accentPick === key;
-      btn.classList.toggle('active', on);
-      btn.setAttribute('aria-pressed', String(on));
-    });
     if (withPulse) pulseStage();
     window.dispatchEvent(new CustomEvent('bm:accentchange', { detail: { name: key, hex } }));
   }
 
   const savedAccent = store.get('better_music_accent') || 'lavender';
   applyAccent(savedAccent, false);
-
-  document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
-    btn.addEventListener('click', () => applyAccent(btn.dataset.accentPick, true));
-  });
 
   // Clicking or pressing Enter/Space on the animated device mockup cycles palettes with a subtle pulse
   if (deviceStage) {
@@ -119,29 +107,39 @@
           btn.classList.remove('copied');
         }, 1600);
       };
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(hash).then(done).catch(() => {});
-      } else {
+      const fallbackCopy = () => {
         const ta = document.createElement('textarea');
         ta.value = hash;
         ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); done(); } catch (_) {}
+        try {
+          if (document.execCommand('copy')) done();
+        } catch (_) {}
         ta.remove();
+      };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(hash).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
     });
   });
 
-  // 2. OS segmented control in the downloads section
-  function setActiveOS(os) {
-    document.querySelectorAll('.seg-btn').forEach((btn) => {
+  // 2. OS segmented control in the downloads section (full ARIA tabs + keyboard nav)
+  const segButtons = Array.from(document.querySelectorAll('.seg-btn'));
+  function setActiveOS(os, focusTab = false) {
+    segButtons.forEach((btn) => {
       const isMatch = btn.dataset.os === os;
       btn.classList.toggle('active', isMatch);
       btn.setAttribute('aria-selected', String(isMatch));
+      btn.setAttribute('tabindex', isMatch ? '0' : '-1');
+      if (isMatch && focusTab) btn.focus();
     });
     document.querySelectorAll('.downloads-grid').forEach((pane) => {
-      pane.classList.toggle('active', pane.dataset.osPane === os);
+      const isMatch = pane.dataset.osPane === os;
+      pane.classList.toggle('active', isMatch);
+      pane.hidden = !isMatch;
     });
     document.querySelectorAll('[data-hero-dl]').forEach((link) => {
       const match = link.dataset.heroDl === os;
@@ -150,8 +148,19 @@
     });
   }
 
-  document.querySelectorAll('.seg-btn').forEach((btn) => {
+  segButtons.forEach((btn, idx) => {
     btn.addEventListener('click', () => setActiveOS(btn.dataset.os));
+    btn.addEventListener('keydown', (e) => {
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % segButtons.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + segButtons.length) % segButtons.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = segButtons.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        setActiveOS(segButtons[nextIdx].dataset.os, true);
+      }
+    });
   });
 
   // 3. Detect the visitor's system. Android also says "Linux" in its UA, so check it first.
@@ -169,7 +178,11 @@
   function isSafeReleaseUrl(raw) {
     try {
       const u = new URL(raw);
-      return u.protocol === 'https:' && u.hostname === 'github.com' && u.pathname.startsWith('/valdr1210/');
+      return (
+        u.protocol === 'https:' &&
+        u.hostname === 'github.com' &&
+        /^\/valdr1210\/beta-music-(desktop|android)\/releases\/download\//.test(u.pathname)
+      );
     } catch (_) {
       return false;
     }
@@ -188,8 +201,17 @@
       const sizeEl = el.querySelector('.dc-size');
       if (sizeEl && asset.size) sizeEl.textContent = formatSizeMB(asset.size);
       const shaBtn = el.querySelector('[data-sha256]');
-      if (shaBtn && typeof asset.digest === 'string' && asset.digest.startsWith('sha256:')) {
-        shaBtn.setAttribute('data-sha256', asset.digest.slice(7));
+      if (shaBtn) {
+        const digest = typeof asset.digest === 'string' && asset.digest.startsWith('sha256:')
+          ? asset.digest.slice(7)
+          : '';
+        if (/^[0-9a-f]{64}$/i.test(digest)) {
+          shaBtn.setAttribute('data-sha256', digest.toLowerCase());
+          shaBtn.hidden = false;
+        } else {
+          shaBtn.removeAttribute('data-sha256');
+          shaBtn.hidden = true;
+        }
       }
     });
   }
@@ -209,23 +231,29 @@
   function applyReleasesData(desk, and) {
     if (desk) {
       const badge = document.querySelector('.brand-version');
-      if (badge && desk.tag_name) badge.textContent = desk.tag_name;
-      const assets = Array.isArray(desk.assets) ? desk.assets : [];
+      if (badge && typeof desk.tag_name === 'string' && /^v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(desk.tag_name.trim())) {
+        badge.textContent = desk.tag_name.trim();
+      }
+      const assets = Array.isArray(desk.assets)
+        ? desk.assets.filter((a) => a && typeof a.name === 'string')
+        : [];
       const winSetup = assets.find((a) => /\.exe$/i.test(a.name) && /setup/i.test(a.name));
       const winPortable = assets.find((a) => /\.exe$/i.test(a.name) && !/setup/i.test(a.name));
       const appImage = assets.find((a) => /\.AppImage$/i.test(a.name));
       const deb = assets.find((a) => /\.deb$/i.test(a.name));
       const rpm = assets.find((a) => /\.rpm$/i.test(a.name));
-      applyAsset('[data-hero-dl="windows"], .download-card[data-win-kind="installer"]', winSetup || winPortable);
-      applyAsset('.download-card[data-win-kind="portable"]', winPortable);
-      applyAsset('[data-hero-dl="linux"], .download-card:has(a[href$=".AppImage"])', appImage);
-      applyAsset('.download-card:has(a[href$=".deb"])', deb);
-      applyAsset('.download-card:has(a[href$=".rpm"])', rpm);
+      applyAsset('[data-hero-dl="windows"], .download-card[data-asset-kind="win-installer"]', winSetup || winPortable);
+      applyAsset('.download-card[data-asset-kind="win-portable"]', winPortable);
+      applyAsset('[data-hero-dl="linux"], .download-card[data-asset-kind="appimage"]', appImage);
+      applyAsset('.download-card[data-asset-kind="deb"]', deb);
+      applyAsset('.download-card[data-asset-kind="rpm"]', rpm);
     }
     if (and) {
-      const assets = Array.isArray(and.assets) ? and.assets : [];
+      const assets = Array.isArray(and.assets)
+        ? and.assets.filter((a) => a && typeof a.name === 'string')
+        : [];
       const apk = assets.find((a) => /\.apk$/i.test(a.name));
-      applyAsset('[data-hero-dl="android"], .download-card:has(a[href$=".apk"])', apk);
+      applyAsset('[data-hero-dl="android"], .download-card[data-asset-kind="apk"]', apk);
     }
   }
 
@@ -233,7 +261,7 @@
     const CACHE_KEY = 'bm_releases_cache_v1';
     try {
       const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && Date.now() - cached.ts < 10 * 60 * 1000) {
+      if (cached && typeof cached.ts === 'number' && Date.now() - cached.ts < 10 * 60 * 1000) {
         applyReleasesData(cached.desk, cached.and);
         return;
       }
@@ -252,7 +280,7 @@
         } catch (_) {}
       }
     } catch (_) {
-      // Offline, rate-limited, or private repos — keep bundled v1.1.0 metadata
+      // Offline, rate-limited, or private repos — keep bundled release metadata
     }
   }
 

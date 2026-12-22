@@ -8,18 +8,25 @@
   <meta property="og:title" content="βeta Music — YouTube Music Client">
   <meta property="og:description" content="Лёгкий клиент YouTube Music для Windows, Linux и Android в стиле Material Design 3.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bettermusic.abrdns.com/">
+  <meta property="og:image" content="https://bettermusic.abrdns.com/logo.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="βeta Music — YouTube Music Client">
+  <meta name="twitter:description" content="Лёгкий клиент YouTube Music для Windows, Linux и Android в стиле Material Design 3.">
+  <link rel="canonical" href="https://bettermusic.abrdns.com/">
   <title>βeta Music — Better YouTube Music Client</title>
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <meta name="color-scheme" content="dark light">
-  <script>
-    (function(){try{var t=localStorage.getItem('better_music_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}var a=localStorage.getItem('better_music_accent');if(a){document.documentElement.setAttribute('data-accent',a);}}catch(_){}})();
-  </script>
-  <link rel="stylesheet" href="./styles.css?v=20261221e">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'">
+  <script src="./theme-init.js?v=20261222-8"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261222-8">
 </head>
 <body>
+  <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Перейти к содержимому</a>
   <!-- Top Navigation App Bar (M3 Top App Bar) -->
   <header class="top-app-bar" id="topBar">
     <div class="container top-bar-inner">
@@ -28,7 +35,7 @@
           <img src="./logo.svg" alt="" width="32" height="32">
         </span>
         <span class="brand-name">βeta Music</span>
-        <span class="brand-version">v1.1.0</span>
+        <span class="brand-version">v1.3.0</span>
       </a>
 
       <div class="top-actions">
@@ -66,26 +73,26 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section class="hero" id="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 class="hero-title">
             <span data-i18n="hero_title_1">YouTube Music</span><br>
-            <span data-i18n="hero_title_2">без </span><span class="text-primary" data-i18n="hero_title_accent">ничего лишнего</span>
+            <span data-i18n="hero_title_2">без </span><span class="text-primary" data-i18n="hero_title_accent">всего лишнего</span>
           </h1>
 
           <div class="hero-cta-group">
-            <a href="https://github.com/valdr1210/beta-music-desktop/releases/download/v1.1.0/better-music-windows-setup-1.1.0.exe" class="btn btn-filled btn-lg" data-hero-dl="windows">
+            <a href="https://github.com/valdr1210/beta-music-desktop/releases/download/v1.3.0/beta-music-windows-setup-1.3.0.exe" class="btn btn-filled btn-lg" data-hero-dl="windows">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
               <span>Windows</span>
             </a>
-            <a href="https://github.com/valdr1210/beta-music-desktop/releases/download/v1.1.0/Better.Music_1.1.0_amd64.AppImage" class="btn btn-tonal btn-lg" data-hero-dl="linux">
+            <a href="https://github.com/valdr1210/beta-music-desktop/releases/download/v1.2.2/Beta.Music_1.2.2_amd64.AppImage" class="btn btn-tonal btn-lg" data-hero-dl="linux">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
               <span>Linux</span>
             </a>
-            <a href="https://github.com/valdr1210/beta-music-android/releases/download/v1.1.0/beta-music-android-1.1.0.apk" class="btn btn-tonal btn-lg" data-hero-dl="android">
+            <a href="https://github.com/valdr1210/beta-music-android/releases/download/v1.3.0/beta-music-android-1.3.0.apk" class="btn btn-tonal btn-lg" data-hero-dl="android">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l3.59-3.58L17 10l-5 5-5-5 1.41-1.41L11 12.17V2h1z"/></svg>
               <span>Android</span>
             </a>
@@ -93,7 +100,7 @@
         </div>
 
         <div class="hero-stage-wrap">
-          <div class="device-stage" id="deviceStage" role="button" tabindex="0" aria-label="Switch accent color">
+          <div class="device-stage" id="deviceStage" role="button" tabindex="0" data-i18n-aria="switch_accent_aria" aria-label="Сменить акцентный цвет">
             <div class="morph-device" id="morphDevice" data-mode="desktop">
               <div class="md-frame">
                 <div class="md-screen">
@@ -104,9 +111,9 @@
                   </div>
                   <div class="md-main">
                     <div class="mix-slot">
-                      <canvas class="mix-canvas"></canvas>
+                      <canvas class="mix-canvas" aria-hidden="true"></canvas>
                       <span class="mix-title" data-i18n="mix_title">Ваш микс</span>
-                      <span class="mix-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                      <span class="mix-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
                     </div>
                     <div class="md-content">
                       <div class="md-shelf">
@@ -149,48 +156,48 @@
 
         <div class="features-grid">
           <article class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9a1.5 1.5 0 0 0 1.5-1.5c0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-1a1.5 1.5 0 0 1 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9a1.5 1.5 0 0 0 1.5-1.5c0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-1a1.5 1.5 0 0 1 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
             </div>
             <h3 data-i18n="feat_1_title">Темы и свой CSS</h3>
             <p data-i18n="feat_1_desc">Готовые стили, которые вы можете менять под себя.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 14-4-4 1.41-1.41L11 12.17l4.59-4.58L17 9l-6 6z"/></svg>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 14-4-4 1.41-1.41L11 12.17l4.59-4.58L17 9l-6 6z"/></svg>
             </div>
             <h3 data-i18n="feat_2_title">SponsorBlock и чистый интерфейс</h3>
             <p data-i18n="feat_2_desc">Автоматически пропускает вставки, интро, аутро и не-музыкальные фрагменты, скрывает лишние блоки.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
             </div>
             <h3 data-i18n="feat_3_title">Синхронизированный текст</h3>
             <p data-i18n="feat_3_desc">Выбор провайдера (LRCLIB, Lyrics.ovh, YouTube Music) и таймкоды.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24"><path d="M4 18h3V6H4v12zm5 0h3V3H9v15zm5 0h3V9h-3v9zm5 0h3v-6h-3v6z"/></svg>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h3V6H4v12zm5 0h3V3H9v15zm5 0h3V9h-3v9zm5 0h3v-6h-3v6z"/></svg>
             </div>
             <h3 data-i18n="feat_4_title">Ваш микс</h3>
             <p data-i18n="feat_4_desc">Подборка сразу по нескольким трекам и любимым исполнителям, чтобы рекомендации не повторяли одно и то же.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg>
             </div>
             <h3 data-i18n="feat_5_title">Лёгкий и быстрый</h3>
             <p data-i18n="feat_5_desc">Компактное приложение, которое работает плавно даже на слабом ПК.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
             </div>
             <h3 data-i18n="feat_6_title">Гибкий прокси и управление</h3>
             <p data-i18n="feat_6_desc">Системный прокси, прямое подключение или свой SOCKS5/HTTP.</p>
@@ -210,24 +217,24 @@
         </div>
 
         <div class="os-switcher-wrap">
-          <div class="segmented-control" role="tablist" aria-label="Операционная система">
-            <button class="seg-btn active" data-os="windows" role="tab" aria-selected="true" type="button">
+          <div class="segmented-control" role="tablist" aria-label="Operating system">
+            <button class="seg-btn active" id="tab-windows" data-os="windows" role="tab" aria-selected="true" aria-controls="pane-windows" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.2L21 2.8V11.5H11.5V4.2ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.8V12.5Z"/></svg>
               <span>Windows (x64)</span>
             </button>
-            <button class="seg-btn" data-os="linux" role="tab" aria-selected="false" type="button">
+            <button class="seg-btn" id="tab-linux" data-os="linux" role="tab" aria-selected="false" aria-controls="pane-linux" tabindex="-1" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C9.5 2 8 3.9 8 6.3c0 1.1-.4 2.1-1.3 3.4-1.1 1.6-2.2 3.5-2.2 5.3 0 1 .7 1.6 1.4 1.3.4-.2.8-.7 1.2-1.6.1 1.3.7 2.5 1.4 3.4-.9.4-1.5 1-1.5 1.7 0 .9 1 1.5 2.4 1.5 1 0 1.7-.3 2.1-.8h1c.4.5 1.1.8 2.1.8 1.4 0 2.4-.6 2.4-1.5 0-.7-.6-1.3-1.5-1.7.7-.9 1.2-2.1 1.4-3.4.4.7.8 1.2 1.2 1.4.7.3 1.4-.3 1.4-1.3 0-1.8-1.1-3.7-2.2-5.3C16.4 8.4 16 7.4 16 6.3 16 3.9 14.5 2 12 2zm-1.6 4.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.2 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm-3.4 2.5L12 10.2l1.8-1.5c-.5-.3-1.1-.4-1.8-.4s-1.3.1-1.8.4zm1.8 2.6c-1.8 0-3.1 1.8-3.1 4.2 0 1.9 1.1 3.3 3.1 3.3s3.1-1.4 3.1-3.3c0-2.4-1.3-4.2-3.1-4.2z"/></svg>
               <span>Linux (x64)</span>
             </button>
-            <button class="seg-btn" data-os="android" role="tab" aria-selected="false" type="button">
+            <button class="seg-btn" id="tab-android" data-os="android" role="tab" aria-selected="false" aria-controls="pane-android" tabindex="-1" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
               <span>Android</span>
             </button>
           </div>
         </div>
 
-        <div class="downloads-grid downloads-grid--pair active" data-os-pane="windows">
-          <div class="download-card recommended" data-win-kind="installer">
+        <div class="downloads-grid downloads-grid--pair active" id="pane-windows" role="tabpanel" aria-labelledby="tab-windows" data-os-pane="windows">
+          <div class="download-card recommended" data-win-kind="installer" data-asset-kind="win-installer">
             <div class="dc-top">
               <span class="dc-ext">.EXE</span>
               <span class="dc-badge" data-i18n="badge_recommended">Рекомендуется</span>
@@ -235,13 +242,13 @@
             <h3 data-i18n="win_inst_title">Установщик (.exe)</h3>
             <p data-i18n="win_inst_desc">Устанавливает βeta Music в систему.</p>
             <div class="dc-footer">
-              <span class="dc-size">2.60 MB</span>
-              <button type="button" class="dc-sha-btn" data-sha256="d82be090941f946ccf639be8c7c699f084e8396298cd769ae84216f91ec6005c" title="Copy SHA256" aria-label="Copy SHA256">SHA256</button>
-              <a class="dc-action" href="https://github.com/valdr1210/beta-music-desktop/releases/download/v1.2.2/beta-music-windows-setup-1.2.2.exe" data-i18n="dl_action">Скачать ↓</a>
+              <span class="dc-size">2.70 MB</span>
+              <button type="button" class="dc-sha-btn" data-sha256="14821d9eb71a5656edd266271c9fc73b85aa31f7708f642c7e06edea114d4d52" title="Copy SHA256" aria-label="Copy SHA256">SHA256</button>
+              <a class="dc-action" href="https://github.com/valdr1210/beta-music-desktop/releases/download/v1.3.0/beta-music-windows-setup-1.3.0.exe" data-i18n="dl_action">Скачать ↓</a>
             </div>
           </div>
 
-          <div class="download-card" data-win-kind="portable">
+          <div class="download-card" data-win-kind="portable" data-asset-kind="win-portable">
             <div class="dc-top">
               <span class="dc-ext">.EXE</span>
               <span class="dc-tag">Portable</span>
@@ -249,15 +256,15 @@
             <h3 data-i18n="win_port_title">Portable (.exe)</h3>
             <p data-i18n="win_port_desc">Один исполняемый файл без установки.</p>
             <div class="dc-footer">
-              <span class="dc-size">12.17 MB</span>
-              <button type="button" class="dc-sha-btn" data-sha256="66e60c160054c5b106d0d5bb24ab0415b2c451c04d3d49fe056753e240f59bbc" title="Copy SHA256" aria-label="Copy SHA256">SHA256</button>
-              <a class="dc-action" href="https://github.com/valdr1210/beta-music-desktop/releases/download/v1.2.2/beta-music-windows-1.2.2.exe" data-i18n="dl_action">Скачать ↓</a>
+              <span class="dc-size">12.94 MB</span>
+              <button type="button" class="dc-sha-btn" data-sha256="d2c275ebdcbfe5833e1ff63b82834447938589416fb20d2e08208d6916f5fc1b" title="Copy SHA256" aria-label="Copy SHA256">SHA256</button>
+              <a class="dc-action" href="https://github.com/valdr1210/beta-music-desktop/releases/download/v1.3.0/beta-music-windows-1.3.0.exe" data-i18n="dl_action">Скачать ↓</a>
             </div>
           </div>
         </div>
 
-        <div class="downloads-grid" data-os-pane="linux">
-          <div class="download-card recommended">
+        <div class="downloads-grid" id="pane-linux" role="tabpanel" aria-labelledby="tab-linux" data-os-pane="linux" hidden>
+          <div class="download-card recommended" data-asset-kind="appimage">
             <div class="dc-top">
               <span class="dc-ext">.AppImage</span>
               <span class="dc-badge" data-i18n="badge_universal">Универсальный</span>
@@ -271,7 +278,7 @@
             </div>
           </div>
 
-          <div class="download-card">
+          <div class="download-card" data-asset-kind="deb">
             <div class="dc-top">
               <span class="dc-ext">.DEB</span>
               <span class="dc-tag">Debian / Ubuntu</span>
@@ -285,7 +292,7 @@
             </div>
           </div>
 
-          <div class="download-card">
+          <div class="download-card" data-asset-kind="rpm">
             <div class="dc-top">
               <span class="dc-ext">.RPM</span>
               <span class="dc-tag">Fedora / RHEL</span>
@@ -300,8 +307,8 @@
           </div>
         </div>
 
-        <div class="downloads-grid downloads-grid--single" data-os-pane="android">
-          <div class="download-card recommended">
+        <div class="downloads-grid downloads-grid--single" id="pane-android" role="tabpanel" aria-labelledby="tab-android" data-os-pane="android" hidden>
+          <div class="download-card recommended" data-asset-kind="apk">
             <div class="dc-top">
               <span class="dc-ext">.APK</span>
               <span class="dc-badge" data-i18n="badge_recommended">Рекомендуется</span>
@@ -309,9 +316,9 @@
             <h3 data-i18n="and_apk_title">APK-файл</h3>
             <p data-i18n="and_apk_desc">Для Android 8.0 и новее.</p>
             <div class="dc-footer">
-              <span class="dc-size">2.59 MB</span>
-              <button type="button" class="dc-sha-btn" data-sha256="8527bec09c528ab6712f0b138b3f357a78f556bf1d6c886092fc8de9158c0b64" title="Copy SHA256" aria-label="Copy SHA256">SHA256</button>
-              <a class="dc-action" href="https://github.com/valdr1210/beta-music-android/releases/download/v1.2.2/beta-music-android-1.2.2.apk" data-i18n="dl_action">Скачать ↓</a>
+              <span class="dc-size">2.67 MB</span>
+              <button type="button" class="dc-sha-btn" data-sha256="529e152027845723bb09d5efa10c277cdd7524b63fe812fa3bdb0de820d3e930" title="Copy SHA256" aria-label="Copy SHA256">SHA256</button>
+              <a class="dc-action" href="https://github.com/valdr1210/beta-music-android/releases/download/v1.3.0/beta-music-android-1.3.0.apk" data-i18n="dl_action">Скачать ↓</a>
             </div>
           </div>
         </div>
@@ -338,8 +345,8 @@
     </div>
   </footer>
 
-  <script defer src="./i18n.js?v=20261222-7"></script>
-  <script defer src="./app.js?v=20261222-7"></script>
-  <script defer src="./hero-devices.js?v=20261222-7"></script>
+  <script defer src="./i18n.js?v=20261222-8"></script>
+  <script defer src="./app.js?v=20261222-8"></script>
+  <script defer src="./hero-devices.js?v=20261222-8"></script>
 </body>
 </html>

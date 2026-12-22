@@ -219,7 +219,24 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   transition: background-color 220ms ease, color 220ms ease;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-size: 13px;
+  font-weight: 700;
+  transition: top 150ms ease;
+}
+.skip-link:focus-visible {
+  top: 12px;
 }
 
 a {
@@ -981,7 +998,6 @@ main {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  outline: none;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
@@ -997,6 +1013,10 @@ main {
 .lang-select:focus-visible {
   background-color: var(--md-sys-color-surface-container-high);
   border-color: var(--md-sys-color-primary);
+}
+.lang-select:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 .lang-suggest-banner {
@@ -1364,8 +1384,8 @@ main {
   overflow: hidden;
   border-radius: 2cqw;
   background:
-    radial-gradient(circle at 22% 28%, color-mix(in srgb, var(--accent, #eaddff) 55%, transparent), transparent 62%),
-    radial-gradient(circle at 78% 72%, color-mix(in srgb, var(--accent, #eaddff) 32%, #3a2359), transparent 68%),
+    radial-gradient(circle at 22% 28%, color-mix(in srgb, var(--app-accent, var(--md-sys-color-primary, #eaddff)) 55%, transparent), transparent 62%),
+    radial-gradient(circle at 78% 72%, color-mix(in srgb, var(--app-accent, var(--md-sys-color-primary, #eaddff)) 32%, #3a2359), transparent 68%),
     linear-gradient(135deg, #241935 0%, #141218 100%);
   border: none;
   transition:
