@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Material Launcher — Landing Page Styles (Material Design 3 / Material You)
+   βeta Music — Landing Page Styles (Material Design 3 / Material You)
    Токены синхронизированы с src/styles/tokens.css лаунчера
    ========================================================================== */
 
@@ -23,6 +23,7 @@
 
 /* Dark Theme (M3 Baseline — как в лаунчере) */
 [data-theme="dark"] {
+  color-scheme: dark;
   --md-sys-color-surface: #1D1B20;
   --md-sys-color-surface-dim: #16141A;
   --md-sys-color-surface-container-lowest: #141217;
@@ -48,6 +49,7 @@
 
 /* Light Theme */
 [data-theme="light"] {
+  color-scheme: light;
   --md-sys-color-surface: #FEF7FF;
   --md-sys-color-surface-dim: #DED8E1;
   --md-sys-color-surface-container-lowest: #FFFFFF;
@@ -791,6 +793,7 @@ main {
 }
 
 .download-card {
+  cursor: pointer;
   background-color: var(--md-sys-color-surface-container);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-xl);
@@ -1348,7 +1351,10 @@ main {
   gap: 1cqw;
   overflow: hidden;
   border-radius: 2cqw;
-  background: var(--app-bg);
+  background:
+    radial-gradient(circle at 22% 28%, color-mix(in srgb, var(--accent, #eaddff) 55%, transparent), transparent 62%),
+    radial-gradient(circle at 78% 72%, color-mix(in srgb, var(--accent, #eaddff) 32%, #3a2359), transparent 68%),
+    linear-gradient(135deg, #241935 0%, #141218 100%);
   border: none;
   transition:
     flex-basis var(--morph-dur) var(--morph-ease),
@@ -1658,9 +1664,13 @@ main {
 }
 a.download-card { color: inherit; text-decoration: none; }
 
+section[id] { scroll-margin-top: 76px; }
+:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
+a.dc-action { color: var(--md-sys-color-primary); text-decoration: none; font-weight: 700; }
+
 @media (prefers-reduced-motion: reduce) {
-  .morph-device,
-  .morph-device * { transition: none !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
 @media (max-width: 980px) {
@@ -1692,12 +1702,12 @@ a.download-card { color: inherit; text-decoration: none; }
   .hero-cta-group { gap: 8px; }
   .hero-cta-group .btn { padding: 11px 16px; }
 
-  .os-segmented {
+  .segmented-control {
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .os-segmented::-webkit-scrollbar { display: none; }
+  .segmented-control::-webkit-scrollbar { display: none; }
 
   .device-stage {
     max-width: 360px;

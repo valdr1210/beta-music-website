@@ -165,13 +165,25 @@
     };
   }
 
-  const renderer = canvas ? makeRenderer(canvas) : null;
+  let renderer = canvas ? makeRenderer(canvas) : null;
+  if (canvas) {
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      stop();
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+      renderer = makeRenderer(canvas);
+      if (reduceMotion) renderer?.draw(0);
+      else start();
+    });
+  }
 
   window.addEventListener('bm:accentchange', (e) => {
     const hex = e.detail?.hex || ACCENT_HEX[e.detail?.name] || '#EADDFF';
     PALETTE = computePalette(hex);
     morph.style.setProperty('--app-accent', hex);
     renderer?.setPalette();
+    if (reduceMotion) renderer?.draw(0);
   });
 
   // ---- smooth morph loop: phone -> desktop -> laptop -> phone ----
@@ -209,7 +221,7 @@
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
-    else start();
+    else if (!reduceMotion) start();
   });
 
   if (reduceMotion) {

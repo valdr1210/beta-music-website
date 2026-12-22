@@ -1,25 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none">
   <defs>
-    <radialGradient id="waveA" cx="0.5" cy="0.1" r="0.7">
-      <stop offset="0%" stop-color="#8A63D2" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#1D1B20" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#110F16"/>
+      <stop offset="55%" stop-color="#171420"/>
+      <stop offset="100%" stop-color="#1F1930"/>
+    </linearGradient>
+    <linearGradient id="ribbon1" x1="560" y1="320" x2="1200" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A63D2" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#8A63D2" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#EADDFF" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="ribbon2" x1="640" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F378B" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#6750A4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#B69DF8" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="edgeFade" x1="480" y1="0" x2="1120" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#EADDFF" fill-opacity="0.16"/>
+    </pattern>
+    <mask id="dotMask">
+      <rect width="1200" height="320" fill="url(#edgeFade)"/>
+    </mask>
     <clipPath id="cardClip">
-      <rect width="1200" height="300" rx="24"/>
+      <rect width="1200" height="320" rx="24"/>
     </clipPath>
   </defs>
   <g clip-path="url(#cardClip)">
-    <rect width="1200" height="300" fill="#141218"/>
-    <rect width="1200" height="300" fill="url(#waveA)"/>
-    <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="23.25" stroke="#49454F" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <rect width="1200" height="320" fill="url(#dots)" mask="url(#dotMask)"/>
 
-    <g transform="translate(88, 90)">
-      <circle cx="60" cy="60" r="56" fill="#1D1B20" stroke="#938F99" stroke-width="3.2"/>
+    <!-- Layered wave ribbons (Website) -->
+    <path d="M520 320 C680 260, 760 140, 940 120 C1060 106, 1130 62, 1200 20 L1200 320 Z" fill="url(#ribbon1)"/>
+    <path d="M620 320 C760 220, 880 220, 1020 140 C1100 94, 1150 96, 1200 84 L1200 320 Z" fill="url(#ribbon2)"/>
+    <path d="M540 320 C700 250, 770 130, 950 112 C1065 100, 1135 58, 1200 18" stroke="#EADDFF" stroke-opacity="0.22" stroke-width="1.5" fill="none"/>
+    <path d="M650 320 C790 218, 900 214, 1030 138 C1108 92, 1156 96, 1200 84" stroke="#B69DF8" stroke-opacity="0.18" stroke-width="1.2" fill="none"/>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="23.25" stroke="#CAC4D0" stroke-opacity="0.14" stroke-width="1.5"/>
+
+    <!-- βeta Music thin mark -->
+    <g transform="translate(88, 100)">
+      <circle cx="60" cy="60" r="56" fill="#18151F" stroke="#938F99" stroke-width="3.2"/>
       <circle cx="60" cy="60" r="46" stroke="#938F99" stroke-width="2.6" stroke-dasharray="14 10" stroke-linecap="round"/>
       <path d="M49 41 L80 60 L49 79 Z" fill="#EADDFF" stroke="#EADDFF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
     </g>
 
-    <text x="242" y="144" fill="#E6E1E5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.2">Better Music Website</text>
-    <text x="244" y="188" fill="#CAC4D0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="400">Static landing page for Windows, Linux and Android builds</text>
+    <text x="242" y="152" fill="#E6E1E5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.2"><tspan fill="#EADDFF">β</tspan>eta Music Website</text>
+    <text x="244" y="196" fill="#CAC4D0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="400">Landing page for Windows, Linux and Android releases</text>
+
+    <g transform="translate(244, 224)">
+      <rect width="102" height="32" rx="16" fill="#25222D" stroke="#49454F" stroke-width="1"/>
+      <text x="51" y="21" text-anchor="middle" fill="#EADDFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Windows</text>
+
+      <rect x="114" y="0" width="84" height="32" rx="16" fill="#25222D" stroke="#49454F" stroke-width="1"/>
+      <text x="156" y="21" text-anchor="middle" fill="#EADDFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Linux</text>
+
+      <rect x="210" y="0" width="96" height="32" rx="16" fill="#25222D" stroke="#49454F" stroke-width="1"/>
+      <text x="258" y="21" text-anchor="middle" fill="#EADDFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Android</text>
+
+      <rect x="318" y="0" width="96" height="32" rx="16" fill="#25222D" stroke="#49454F" stroke-width="1"/>
+      <text x="366" y="21" text-anchor="middle" fill="#CAC4D0" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500">8 locales</text>
+    </g>
   </g>
 </svg>
