@@ -240,8 +240,8 @@
     } catch (_) {}
     try {
       const [deskRes, andRes] = await Promise.allSettled([
-        fetchJsonWithTimeout('https://api.github.com/repos/valdr1210/better-music-desktop/releases/latest'),
-        fetchJsonWithTimeout('https://api.github.com/repos/valdr1210/better-music-android/releases/latest'),
+        fetchJsonWithTimeout('https://api.github.com/repos/valdr1210/beta-music-desktop/releases/latest'),
+        fetchJsonWithTimeout('https://api.github.com/repos/valdr1210/beta-music-android/releases/latest'),
       ]);
       const desk = deskRes.status === 'fulfilled' ? deskRes.value : null;
       const and = andRes.status === 'fulfilled' ? andRes.value : null;
