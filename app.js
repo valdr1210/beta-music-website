@@ -230,10 +230,6 @@
 
   function applyReleasesData(desk, and) {
     if (desk) {
-      const badge = document.querySelector('.brand-version');
-      if (badge && typeof desk.tag_name === 'string' && /^v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(desk.tag_name.trim())) {
-        badge.textContent = desk.tag_name.trim();
-      }
       const assets = Array.isArray(desk.assets)
         ? desk.assets.filter((a) => a && typeof a.name === 'string')
         : [];
