@@ -1100,7 +1100,7 @@ main {
   max-width: 1260px;
   grid-template-columns: minmax(0, max-content) minmax(0, 640px) !important;
   justify-content: center;
-  gap: 28px;
+  gap: 64px;
   justify-items: stretch;
   align-items: center;
   text-align: left;
