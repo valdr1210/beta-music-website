@@ -87,6 +87,7 @@
   document.querySelectorAll('.download-card').forEach((card) => {
     card.addEventListener('click', (e) => {
       if (e.target instanceof Element && e.target.closest('button, a')) return;
+      if (String(window.getSelection?.() || '').length > 0) return;
       const link = card.querySelector('a.dc-action');
       if (link) link.click();
     });
@@ -254,27 +255,38 @@
   }
 
   async function syncLatestReleases() {
-    const CACHE_KEY = 'bm_releases_cache_v1';
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && typeof cached.ts === 'number' && Date.now() - cached.ts < 10 * 60 * 1000) {
-        applyReleasesData(cached.desk, cached.and);
-        return;
-      }
-    } catch (_) {}
+    const TTL_MS = 15 * 60 * 1000;
+    const readRepoCache = (key) => {
+      try {
+        const entry = JSON.parse(localStorage.getItem(key) || 'null');
+        if (entry && typeof entry.ts === 'number' && entry.data && Date.now() - entry.ts < TTL_MS) {
+          return entry.data;
+        }
+      } catch (_) {}
+      return null;
+    };
+    const writeRepoCache = (key, data) => {
+      if (!data) return;
+      try {
+        localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data }));
+      } catch (_) {}
+    };
+
+    const cachedDesk = readRepoCache('bm_rel_desk_v1');
+    const cachedAnd = readRepoCache('bm_rel_and_v1');
+    if (cachedDesk || cachedAnd) applyReleasesData(cachedDesk, cachedAnd);
+    if (cachedDesk && cachedAnd) return;
+
     try {
       const [deskRes, andRes] = await Promise.allSettled([
-        fetchJsonWithTimeout('https://api.github.com/repos/valdr1210/beta-music-desktop/releases/latest'),
-        fetchJsonWithTimeout('https://api.github.com/repos/valdr1210/beta-music-android/releases/latest'),
+        cachedDesk ? Promise.resolve(cachedDesk) : fetchJsonWithTimeout('https://api.github.com/repos/valdr1210/beta-music-desktop/releases/latest'),
+        cachedAnd ? Promise.resolve(cachedAnd) : fetchJsonWithTimeout('https://api.github.com/repos/valdr1210/beta-music-android/releases/latest'),
       ]);
       const desk = deskRes.status === 'fulfilled' ? deskRes.value : null;
       const and = andRes.status === 'fulfilled' ? andRes.value : null;
-      applyReleasesData(desk, and);
-      if (desk || and) {
-        try {
-          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), desk, and }));
-        } catch (_) {}
-      }
+      if (!cachedDesk && desk) writeRepoCache('bm_rel_desk_v1', desk);
+      if (!cachedAnd && and) writeRepoCache('bm_rel_and_v1', and);
+      applyReleasesData(desk || cachedDesk, and || cachedAnd);
     } catch (_) {
       // Offline, rate-limited, or private repos — keep bundled release metadata
     }

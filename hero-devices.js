@@ -100,7 +100,9 @@
     rose: '#fda4af',
   };
   const initAccent = document.documentElement.getAttribute('data-accent') || 'lavender';
-  let PALETTE = computePalette(ACCENT_HEX[initAccent] || '#EADDFF');
+  const initHex = ACCENT_HEX[initAccent] || '#EADDFF';
+  morph.style.setProperty('--app-accent', initHex);
+  let PALETTE = computePalette(initHex);
 
   function makeRenderer(el) {
     const gl = el.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
