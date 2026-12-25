@@ -1282,8 +1282,8 @@ main {
 }
 
 .morph-device {
-  --morph-dur: 1150ms;
-  --morph-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --morph-dur: 760ms;
+  --morph-ease: cubic-bezier(0.16, 1, 0.3, 1);
   transform: translateZ(0);
 
   --dv-line: var(--md-sys-color-outline);
@@ -1311,7 +1311,7 @@ main {
   z-index: 2;
   width: 82cqw;
   height: 46cqw;
-  padding: 1cqw;
+  padding: 0.95cqw;
   border: 0.36cqw solid var(--dv-line);
   border-radius: 2cqw;
   background: var(--dv-body);
@@ -1319,7 +1319,6 @@ main {
   transition:
     width var(--morph-dur) var(--morph-ease),
     height var(--morph-dur) var(--morph-ease),
-    padding var(--morph-dur) var(--morph-ease),
     border-radius var(--morph-dur) var(--morph-ease);
 }
 
@@ -1649,7 +1648,7 @@ main {
 .morph-device[data-mode="laptop"] .md-frame {
   width: 68cqw;
   height: 41.5cqw;
-  padding: 0.9cqw;
+  padding: 0.95cqw;
   border-radius: 2cqw 2cqw 0.6cqw 0.6cqw;
 }
 .morph-device[data-mode="laptop"] .md-screen {
