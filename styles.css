@@ -1316,7 +1316,6 @@ main {
   border-radius: 2cqw;
   background: var(--dv-body);
   box-shadow: var(--md-sys-elevation-2);
-  will-change: width, height, padding, border-radius;
   transition:
     width var(--morph-dur) var(--morph-ease),
     height var(--morph-dur) var(--morph-ease),
@@ -1367,7 +1366,7 @@ main {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 2.3cqw;
   padding: 2.8cqw;
   transition:
@@ -1400,18 +1399,20 @@ main {
   inset: -1px;
   width: calc(100% + 2px);
   height: calc(100% + 2px);
+  object-fit: cover;
   will-change: transform;
   transform: translateZ(0);
   display: block;
 }
 .mix-title {
   position: relative;
-  font-size: 3.4cqw;
+  font-size: 3.3cqw;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #F4F0FA;
   line-height: 1.1;
-  transition: font-size var(--morph-dur) var(--morph-ease);
+  transform: scale(1) translateZ(0);
+  transition: transform var(--morph-dur) var(--morph-ease);
 }
 .mix-play {
   position: relative;
@@ -1422,9 +1423,8 @@ main {
   color: #141218;
   display: grid;
   place-items: center;
-  transition:
-    width var(--morph-dur) var(--morph-ease),
-    height var(--morph-dur) var(--morph-ease);
+  transform: scale(1) translateZ(0);
+  transition: transform var(--morph-dur) var(--morph-ease);
 }
 .mix-play svg {
   width: 58%;
@@ -1444,25 +1444,29 @@ main {
 .md-rows {
   grid-area: 1 / 1;
   transition:
-    opacity 460ms ease,
+    opacity 550ms var(--morph-ease),
     transform var(--morph-dur) var(--morph-ease);
 }
 
 .md-shelf {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
   gap: 1.5cqw;
-  align-content: start;
+  align-items: flex-start;
   opacity: 1;
-  transform: scale(1) translateY(0);
+  transform: scale(1) translateY(0) translateZ(0);
 }
 
 .md-card {
+  flex: 1 1 0;
+  min-width: 0;
   aspect-ratio: 1;
   border-radius: 1.2cqw;
   background: var(--app-cont);
+  contain: layout paint;
+  transform: translateZ(0);
   transition:
-    opacity 450ms ease,
+    flex-grow var(--morph-dur) var(--morph-ease),
+    opacity 500ms var(--morph-ease),
     transform var(--morph-dur) var(--morph-ease);
 }
 .md-card.c1 { background: #3b2f55; }
@@ -1613,14 +1617,13 @@ main {
 .morph-device[data-mode="phone"] .md-main {
   padding: 3.4cqw 2.3cqw 2.4cqw;
   gap: 2.3cqw;
-  justify-content: flex-start;
 }
 .morph-device[data-mode="phone"] .mix-slot {
   flex-basis: 22cqw;
   border-radius: 2.4cqw;
 }
-.morph-device[data-mode="phone"] .mix-title { font-size: 3.1cqw; }
-.morph-device[data-mode="phone"] .mix-play { width: 5.6cqw; height: 5.6cqw; }
+.morph-device[data-mode="phone"] .mix-title { transform: scale(0.94) translateZ(0); }
+.morph-device[data-mode="phone"] .mix-play { transform: scale(1.12) translateZ(0); }
 .morph-device[data-mode="phone"] .md-shelf {
   opacity: 0;
   transform: scale(0.92) translateY(1cqw);
@@ -1665,13 +1668,14 @@ main {
   flex-basis: 16.5cqw;
   border-radius: 1.8cqw;
 }
-.morph-device[data-mode="laptop"] .mix-title { font-size: 3.1cqw; }
-.morph-device[data-mode="laptop"] .mix-play { width: 4.4cqw; height: 4.4cqw; }
-.morph-device[data-mode="laptop"] .md-shelf {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
+.morph-device[data-mode="laptop"] .mix-title { transform: scale(0.94) translateZ(0); }
+.morph-device[data-mode="laptop"] .mix-play { transform: scale(0.88) translateZ(0); }
 .morph-device[data-mode="laptop"] .md-card.c5 {
-  display: none;
+  flex: 0 0 0;
+  margin-left: -1.5cqw;
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
 }
 .morph-device[data-mode="laptop"] .md-stand {
   height: 0;

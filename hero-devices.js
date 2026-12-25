@@ -147,21 +147,26 @@
       gl.uniform3fv(u.c3, PALETTE[2]);
       gl.uniform3fv(u.c4, PALETTE[3]);
     };
+    // Allocate a stable backing buffer once (avoid reallocating WebGL texture every frame mid-morph).
+    const setCanvasSize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = Math.max(320, Math.round(640 * dpr));
+      const h = Math.max(180, Math.round(320 * dpr));
+      if (el.width !== w || el.height !== h) {
+        el.width = w;
+        el.height = h;
+        gl.viewport(0, 0, w, h);
+      }
+      return { w, h };
+    };
+    const dims = setCanvasSize();
     applyPalette();
 
     return {
       setPalette: applyPalette,
       draw(timeSec) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        const w = Math.max(1, Math.floor(el.clientWidth * dpr));
-        const h = Math.max(1, Math.floor(el.clientHeight * dpr));
-        if (el.width !== w || el.height !== h) {
-          el.width = w;
-          el.height = h;
-          gl.viewport(0, 0, w, h);
-        }
         gl.uniform1f(u.time, timeSec);
-        gl.uniform2f(u.res, w, h);
+        gl.uniform2f(u.res, dims.w, dims.h);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       },
     };
