@@ -19,3 +19,9 @@ Open `index.html` directly in a browser, or run any static server:
 ```bash
 python -m http.server 8080
 ```
+
+---
+
+<div align="center">
+  <img src="https://plaan.ai/wp-content/uploads/2026/12/7587684864.jpg" alt="Gemini" width="100%">
+</div>
