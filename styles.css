@@ -1098,8 +1098,9 @@ main {
 
 .hero-grid {
   max-width: 1260px;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) !important;
-  gap: 48px;
+  grid-template-columns: minmax(0, max-content) minmax(0, 640px) !important;
+  justify-content: center;
+  gap: 28px;
   justify-items: stretch;
   align-items: center;
   text-align: left;
