@@ -1316,6 +1316,9 @@ main {
   border-radius: 2cqw;
   background: var(--dv-body);
   box-shadow: var(--md-sys-elevation-2);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: width, height, border-radius;
   transition:
     width var(--morph-dur) var(--morph-ease),
     height var(--morph-dur) var(--morph-ease),
@@ -1330,6 +1333,9 @@ main {
   overflow: hidden;
   border-radius: 1.2cqw;
   background: var(--app-bg);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: border-radius;
   transition: border-radius var(--morph-dur) var(--morph-ease);
 }
 
@@ -1458,13 +1464,17 @@ main {
 .md-card {
   flex: 1 1 0;
   min-width: 0;
+  margin-left: 0;
   aspect-ratio: 1;
   border-radius: 1.2cqw;
   background: var(--app-cont);
-  contain: layout paint;
+  overflow: hidden;
   transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
   transition:
     flex-grow var(--morph-dur) var(--morph-ease),
+    margin-left var(--morph-dur) var(--morph-ease),
     opacity 500ms var(--morph-ease),
     transform var(--morph-dur) var(--morph-ease);
 }
@@ -1570,16 +1580,16 @@ main {
   width: 82cqw;
   height: 0;
   margin-top: -0.15cqw;
-  border: 0 solid var(--dv-line);
+  border: 0.45cqw solid var(--dv-line);
   border-radius: 0 0 2.4cqw 2.4cqw / 0 0 1.6cqw 1.6cqw;
   background: var(--dv-body);
   opacity: 0;
-  transform: scaleX(0.45);
+  transform: scaleX(0.45) translateZ(0);
   transform-origin: top center;
+  backface-visibility: hidden;
   overflow: hidden;
   transition:
     height var(--morph-dur) var(--morph-ease),
-    border-width var(--morph-dur) var(--morph-ease),
     opacity 420ms ease,
     transform var(--morph-dur) var(--morph-ease);
 }
@@ -1639,9 +1649,8 @@ main {
 }
 .morph-device[data-mode="phone"] .md-base {
   height: 0;
-  border-width: 0;
   opacity: 0;
-  transform: scaleX(0.3);
+  transform: scaleX(0.3) translateZ(0);
 }
 
 /* ---- MODE: LAPTOP ---- */
@@ -1670,10 +1679,10 @@ main {
 .morph-device[data-mode="laptop"] .mix-title { transform: scale(0.94) translateZ(0); }
 .morph-device[data-mode="laptop"] .mix-play { transform: scale(0.88) translateZ(0); }
 .morph-device[data-mode="laptop"] .md-card.c5 {
-  flex: 0 0 0;
+  flex: 0 1 0;
   margin-left: -1.5cqw;
   opacity: 0;
-  transform: scale(0.6);
+  transform: scale(0.6) translateZ(0);
   pointer-events: none;
 }
 .morph-device[data-mode="laptop"] .md-stand {
@@ -1683,9 +1692,8 @@ main {
 }
 .morph-device[data-mode="laptop"] .md-base {
   height: 2.5cqw;
-  border-width: 0.45cqw;
   opacity: 1;
-  transform: scaleX(1);
+  transform: scaleX(1) translateZ(0);
 }
 
 /* ---- download cards: single-card & pair panes matching Linux 3-col card width ---- */
