@@ -201,8 +201,7 @@
 
   function tick(now) {
     if (!running) return;
-    if (renderer && now - lastFrameAt >= 33) {
-      lastFrameAt = now;
+    if (renderer) {
       renderer.draw(((now - t0) / 1000) * 0.45);
     }
     rafId = requestAnimationFrame(tick);
