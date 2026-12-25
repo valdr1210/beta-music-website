@@ -19,3 +19,9 @@ Open `index.html` directly in a browser, or run any static server:
 ```bash
 python -m http.server 8080
 ```
+
+---
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/valdr1210/beta-bd/main/.github/assets/gemini-banner.png" alt="Gemini" width="480">
+</div>
