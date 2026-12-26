@@ -100,18 +100,24 @@
       e.stopPropagation();
       const hash = btn.getAttribute('data-sha256') || '';
       if (!hash) return;
+      let resetTimer = null;
       const done = () => {
         btn.textContent = 'SHA256 ✓';
         btn.classList.add('copied');
-        setTimeout(() => {
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
           btn.textContent = 'SHA256';
           btn.classList.remove('copied');
+          resetTimer = null;
         }, 1600);
       };
       const fallbackCopy = () => {
         const ta = document.createElement('textarea');
         ta.value = hash;
-        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
         try {
@@ -182,6 +188,9 @@
       return (
         u.protocol === 'https:' &&
         u.hostname === 'github.com' &&
+        !u.username &&
+        !u.password &&
+        !u.port &&
         /^\/valdr1210\/beta-music-(desktop|android)\/releases\/download\//.test(u.pathname)
       );
     } catch (_) {
